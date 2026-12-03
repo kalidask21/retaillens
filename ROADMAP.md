@@ -18,6 +18,7 @@ Accept 1a–1c together before adding autocomplete or profiles. The detailed fir
 - [x] 1f Benchmark 100k records; report latency, throughput, disk, relevance and exact-count cost, plus autocomplete latency.
 - [x] 1g Attempt 1M benchmarks after resource assessment; report measured results or resource limits/failures with reproduction steps.
 - [x] 1h Simplify the UX: compact logo/header, centered search, retailer brand switch, settings drawer and bottom catalog-chat composer. Verify phone/tablet/desktop layouts and chat-driven lexical search.
+- [x] 1i Deploy the app entirely on GCP: Cloud Run frontend, private container backend, authenticated Elasticsearch, retained data disk and 10k catalog. Verify public health and all five browser smoke tests.
 - [x] Phase 1 gate: developer accepted the lexical baseline and documented limitations on December 3, 2026.
 
 Authorized-source adapter interfaces may report unavailable. Live integrations require separate authorization and do not block Phase 1. Full implementation and validation requirements remain in AGENTS.md.

@@ -54,4 +54,14 @@ The public frontend check is `/health`; avoid `/healthz` because Cloud Run reser
 - [Cloud Build with a user-managed service account](https://docs.cloud.google.com/build/docs/securing-builds/configure-user-specified-service-accounts)
 - [Docker's official Debian installation](https://docs.docker.com/engine/install/debian/)
 
-Live URL, deployed revision and validation evidence are recorded after deployment.
+## Live deployment — December 3, 2026
+
+[Open RetailLens](https://retaillens-3j37f4neca-uc.a.run.app).
+
+Cloud Run revision `retaillens-00002-l4w` serves the frontend image built from `c3e7893`. The backend runs application revision `6e0324c`. The public validation summary is in [deployment.json](deployment.json). Detailed resource coordinates are retained in an ignored local deployment record.
+
+Verified public `/health` returns 200; retailer totals are Walmart 3,334, Amazon 3,333 and Target 3,333 (10,000 overall). Walmart cilantro returns 558 matches. All five live Playwright tests pass, covering search/count/images/scroll/isolation/theme, cursor expiry, mobile keyboard access, profile persistence/deletion, anonymous restoration, autocomplete and chat search. Elasticsearch returns 401 without credentials. The data disk is mounted and has `autoDelete=false`; the VM has no service account. [CI passed](https://github.com/kalidask21/retaillens/actions/runs/47090198346).
+
+Two deployment issues were resolved: host sysctl defaults reset Docker forwarding, which broke container DNS; startup now explicitly enables forwarding and tests registry connectivity. Cloud Run also reserves `/healthz`; the public check now uses `/health`. Temporary local validation containers/volumes were removed. The original local demo remains available independently.
+
+This is a single-VM educational deployment, not a high-availability production service. Snapshots, production authentication, monitoring alerts and load-capacity testing are separate follow-up work.

@@ -17,6 +17,8 @@ Use mutually compatible pinned stable dependency and container versions; verify 
 
 ## Local infrastructure and configuration
 
+For GCP deployment changes or cloud operations, read `deploy/gcp/README.md`. Keep the root Compose stack for isolated local development; the cloud configuration enables Elasticsearch authentication and private backend access.
+
 Create Dockerfiles for all three projects and a root Compose file with Elasticsearch (single node), Kibana, PostgreSQL, search service, web and a one-shot pipeline service. PostgreSQL is included for profiles; do not require a database round trip for every search hit. Keep the full-stack startup command working and document a smaller baseline command using Elasticsearch, search service and web, with the pipeline run separately. Baseline services must run without PostgreSQL; introduce its runtime dependency when profiles are implemented. Kibana is available for inspection. Use named volumes, health checks, service readiness, and restart policies for long-running services. Bind development ports to localhost. A security-disabled Elasticsearch configuration is acceptable ONLY for isolated local development; never publish it on a network. Use one primary shard and zero replicas initially; benchmark alternate layouts later.
 
 Root `.env.example` (development defaults):

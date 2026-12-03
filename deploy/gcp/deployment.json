@@ -1,0 +1,20 @@
+{
+  "deployedOn": "2026-12-03",
+  "url": "https://retaillens-3j37f4neca-uc.a.run.app",
+  "frontendRevision": "retaillens-00002-l4w",
+  "frontendApplicationCommit": "c3e7893",
+  "backendApplicationCommit": "6e0324c",
+  "validation": {
+    "healthStatus": 200,
+    "catalogCount": 10000,
+    "retailers": {
+      "walmart": 3334,
+      "amazon": 3333,
+      "target": 3333
+    },
+    "walmartCilantroTotal": 558,
+    "unauthenticatedElasticsearchStatus": 401,
+    "livePlaywrightTestsPassed": 5,
+    "ciUrl": "https://github.com/kalidask21/retaillens/actions/runs/47090198346"
+  }
+}

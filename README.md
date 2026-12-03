@@ -1,5 +1,7 @@
 # RetailLens
 
+[Live demo](https://retaillens-3j37f4neca-uc.a.run.app) · hosted entirely on GCP.
+
 An unofficial, local product discovery lab for learning search engineering. Walmart, Amazon and Target are retailer filters and original visual themes; this project has no affiliation with them. Every generated product, price and stock status is simulated. No checkout, real offers, scraping, embeddings or LLM calls.
 
 Phase 1 implementation is verified at 10k, 100k and 1M records. Local demo is restored to 10k. See the validation record for commands, measured evidence and limitations; the developer accepted Phase 1 on December 3, 2026. Phase 2 semantic retrieval is next and has not started.
@@ -64,7 +66,7 @@ Pass `nextCursor` back URL-encoded with the identical parameters. Default page s
 
 ## GCP deployment
 
-The whole app can run on GCP: Cloud Run frontend, private Compute Engine container stack, authenticated Elasticsearch and persistent PostgreSQL storage. See [GCP deployment and operations](deploy/gcp/README.md). The local Compose configuration remains available for learning and benchmarks.
+The whole app is deployed on GCP: Cloud Run frontend, private Compute Engine container stack, authenticated Elasticsearch and persistent PostgreSQL storage. See [GCP deployment and operations](deploy/gcp/README.md). The local Compose configuration remains available for learning and benchmarks.
 
 ## Development and checks
 
