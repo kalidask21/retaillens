@@ -62,6 +62,10 @@ curl -X DELETE 'http://localhost:8080/api/v1/profiles/demo'
 
 Pass `nextCursor` back URL-encoded with the identical parameters. Default page size is 24; maximum 100. Errors use `{error:{code,message,requestId}}`, with `X-Request-ID`. Expiry is HTTP 410; malformed/mismatched cursors are HTTP 400. Clients cannot submit Elasticsearch DSL. Profiles cap list sizes, and sensitive payloads/query strings are excluded from server logs.
 
+## GCP deployment
+
+The whole app can run on GCP: Cloud Run frontend, private Compute Engine container stack, authenticated Elasticsearch and persistent PostgreSQL storage. See [GCP deployment and operations](deploy/gcp/README.md). The local Compose configuration remains available for learning and benchmarks.
+
 ## Development and checks
 
 Node 22.12+ and Python 3.12 are the supported host runtimes. Each project runs independently:

@@ -41,6 +41,14 @@ export async function buildApp(options: { logger?: boolean; ttl?: number } = {})
   });
   const es = new Client({
     node: process.env.ELASTICSEARCH_URL || 'http://localhost:9200',
+    ...(process.env.ELASTICSEARCH_PASSWORD
+      ? {
+          auth: {
+            username: process.env.ELASTICSEARCH_USERNAME || 'elastic',
+            password: process.env.ELASTICSEARCH_PASSWORD,
+          },
+        }
+      : {}),
     requestTimeout: 10000,
     maxRetries: 1,
   });

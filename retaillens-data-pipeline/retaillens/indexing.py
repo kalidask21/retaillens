@@ -1,3 +1,4 @@
+import base64
 import hashlib
 import json
 import os
@@ -104,13 +105,19 @@ class Elastic:
             if body is not None
             else None
         )
+        headers = {
+            "Content-Type": "application/x-ndjson" if ndjson else "application/json"
+        }
+        password = os.getenv("ELASTICSEARCH_PASSWORD")
+        if password:
+            username = os.getenv("ELASTICSEARCH_USERNAME", "elastic")
+            credentials = base64.b64encode(f"{username}:{password}".encode()).decode()
+            headers["Authorization"] = "Basic " + credentials
         req = urllib.request.Request(
             self.url + path,
             data=data,
             method=method,
-            headers={
-                "Content-Type": "application/x-ndjson" if ndjson else "application/json"
-            },
+            headers=headers,
         )
         for attempt in range(4):
             try:

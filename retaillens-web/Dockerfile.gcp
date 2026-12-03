@@ -1,0 +1,12 @@
+FROM node:22.21.1-alpine3.22 AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+ENV VITE_API_BASE_URL=/api/v1
+RUN npm run build
+FROM nginx:1.28.0-alpine3.21
+COPY nginx.gcp.conf.template /etc/nginx/templates/default.conf.template
+COPY --from=build /app/dist /usr/share/nginx/html
+ENV SEARCH_API_HOST=10.42.0.10 SEARCH_API_PORT=8080
+EXPOSE 8080

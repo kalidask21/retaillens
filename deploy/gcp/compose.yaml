@@ -1,0 +1,82 @@
+name: retaillens-cloud
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.26
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: 'true'
+      xpack.security.http.ssl.enabled: 'false'
+      xpack.ml.enabled: 'false'
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD:?required}
+      ES_JAVA_OPTS: -Xms${ELASTIC_HEAP:-1g} -Xmx${ELASTIC_HEAP:-1g}
+    volumes: [elastic-data:/usr/share/elasticsearch/data]
+    mem_limit: 3g
+    healthcheck:
+      test:
+        [
+          CMD-SHELL,
+          'curl -fsS -u "elastic:$$ELASTIC_PASSWORD" "http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s" >/dev/null',
+        ]
+      interval: 10s
+      timeout: 10s
+      retries: 40
+    restart: unless-stopped
+  postgres:
+    image: postgres:17.12-alpine3.24
+    environment:
+      POSTGRES_DB: retaillens
+      POSTGRES_USER: retaillens
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    mem_limit: 512m
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U retaillens -d retaillens']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+  search-service:
+    build: ../../retaillens-search-service
+    environment:
+      HOST: 0.0.0.0
+      NODE_OPTIONS: --max-old-space-size=512
+      ELASTICSEARCH_URL: http://elasticsearch:9200
+      ELASTICSEARCH_USERNAME: elastic
+      ELASTICSEARCH_PASSWORD: ${ELASTIC_PASSWORD:?required}
+      DATABASE_URL: postgresql://retaillens:${POSTGRES_PASSWORD:?required}@postgres:5432/retaillens
+      CATALOG_INDEX: products-read
+      SUGGEST_INDEX: suggestions-read
+      CORS_ALLOWED_ORIGINS: ${PUBLIC_ORIGIN:-http://localhost:5173}
+      CURSOR_TTL_SECONDS: 120
+    ports: ['${API_BIND_IP:-127.0.0.1}:${API_PORT:-8080}:8080']
+    mem_limit: 768m
+    depends_on:
+      elasticsearch: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: [CMD-SHELL, 'wget -q -O /dev/null http://127.0.0.1:8080/actuator/health']
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+  data-pipeline:
+    build: ../../retaillens-data-pipeline
+    environment:
+      ELASTICSEARCH_URL: http://elasticsearch:9200
+      ELASTICSEARCH_USERNAME: elastic
+      ELASTICSEARCH_PASSWORD: ${ELASTIC_PASSWORD:?required}
+      DATASET_SIZE: 10000
+      DATASET_SEED: 42
+      BULK_BATCH_SIZE: 1000
+      SOURCE_MODE: synthetic
+      REQUEST_TIMEOUT_SECONDS: 30
+      CATALOG_INDEX: products-read
+      SUGGEST_INDEX: suggestions-read
+    volumes: [pipeline-data:/data]
+    depends_on:
+      elasticsearch: { condition: service_healthy }
+    restart: 'no'
+volumes:
+  elastic-data:
+  postgres-data:
+  pipeline-data:
