@@ -128,3 +128,15 @@ python3 scripts/benchmark.py --label 1m --repeats 10
 The benchmark harness reports first-page p50/p95, suggestions, exact-count comparison, index bytes and relevance against approved v1 judgments. The developer approved fixture version 1 on December 3, 2026; metrics measure agreement with these simple synthetic judgments. These are local synthetic experiments, not real customer engagement evidence.
 
 Phase 1 remains current until measured baseline and any scale limitations are explicitly accepted. The next search evolution is Phase 2 semantic retrieval, followed by hybrid, structured intent, bounded agents and cross-mode experimentation. Preserve the lexical baseline throughout.
+
+Chat voice input: select the microphone, allow browser microphone access, speak in English, then review/edit the transcript and send. Select the microphone again or press Escape to stop. Uses the browser Web Speech API (including the prefixed implementation); speech may be processed by the browser provider. Availability varies by browser; unsupported or denied access leaves typed chat available. No audio is stored by RetailLens.
+
+Frontend component development: see [the web guide](retaillens-web/README.md) for component boundaries, Storybook theme/state examples and isolated browser checks. Start it with `npm --prefix retaillens-web run storybook`.
+
+Authorized retailer ingestion: [pilot setup and feed contract](docs/AUTHORIZED-INGESTION.md). `import-authorized` persists an approved 100–500 product snapshot in PostgreSQL and publishes isolated Elasticsearch aliases. Unavailable retailer refreshes now fail without synthetic substitution. No real provider is connected; approved source access and provider-specific freshness/retention controls are still required.
+
+API reference: [ingestion process, schema design and all-retailer retrieval](docs/INGESTION-API.md), with [OpenAPI 3.1](docs/api/catalog.openapi.json) and [normalized product JSON Schema](docs/api/catalog.schema.json). Existing routes and proposed ingestion APIs are labeled separately.
+
+Provider design: [retailer request/response subsets, field mappings and offline mocks](docs/PROVIDER-CONTRACTS.md), with [official-source evidence](docs/RETAILER-SOURCES.md). Walmart and Amazon use documented subsets; Target remains an explicitly proposed feed handoff pending its approved native contract.
+
+Schema-v2 synthetic reingestion: [mock retailer normalization and refresh](docs/MOCK-REINGESTION.md). Run `docker compose run --rm data-pipeline refresh --source mock-retailers --count 10000 --seed 42` after starting PostgreSQL/Elasticsearch and rebuilding the pipeline. It persists a separate synthetic PostgreSQL snapshot and refreshes the synthetic search aliases; all products remain simulated.

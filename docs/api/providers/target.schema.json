@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed RetailLens Target approved-feed handoff",
+  "description": "Selected fields for offline contract design, not an exhaustive vendor specification. Unknown response fields remain allowed. No source access is implied.",
+  "x-contract-status": "proposed_not_vendor_native",
+  "x-sources": [
+    "https://partners.target.com/faqs",
+    "https://help.impact.com/partner/what-would-you-like-to-learn-about/platform-features/marketing-content/product-marketplace-and-catalogs/set-product-catalog-feed-preferences-as-a-partner"
+  ],
+  "$defs": {
+    "FeedRequest": {
+      "type": "object",
+      "properties": {
+        "retailer": {
+          "const": "target"
+        },
+        "registeredFeedRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "const": "complete_snapshot"
+        }
+      },
+      "required": ["retailer", "registeredFeedRef", "mode"],
+      "additionalProperties": false
+    },
+    "FeedResponse": {
+      "type": "object",
+      "properties": {
+        "contractStatus": {
+          "const": "proposed_not_target_native"
+        },
+        "retailer": {
+          "const": "target"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sourceProductId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "price": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "amount": {
+                        "type": "string",
+                        "pattern": "^\\d+\\.\\d{2}$"
+                      },
+                      "currency": {
+                        "const": "USD"
+                      }
+                    },
+                    "required": ["amount", "currency"],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "imageUrl": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "productUrl": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "availability": {
+                "enum": ["in_stock", "out_of_stock", "unknown"]
+              },
+              "observedAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "sourceProductId",
+              "name",
+              "price",
+              "imageUrl",
+              "productUrl",
+              "availability",
+              "observedAt"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["contractStatus", "retailer", "complete", "items"],
+      "additionalProperties": false
+    }
+  },
+  "x-contract-version": "0.1.0",
+  "x-reviewed-at": "2026-12-03",
+  "x-implementation": "offline-design-only"
+}

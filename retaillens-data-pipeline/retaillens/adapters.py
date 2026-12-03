@@ -10,7 +10,7 @@ class AuthorizedAdapter:
 
     def fetch(self):
         raise AdapterUnavailable(
-            f"{self.retailer} adapter unavailable: no authorized API/feed configured; use synthetic mode"
+            f"{self.retailer} adapter unavailable: no authorized API/feed configured; catalog unchanged. Use import-authorized for an approved feed"
         )
 
 

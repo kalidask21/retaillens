@@ -1,0 +1,26 @@
+{
+  "searchResult": {
+    "items": [
+      {
+        "asin": "MOCK000001",
+        "detailPageURL": "https://products.example.invalid/amazon/mock-1",
+        "itemInfo": {
+          "title": {
+            "displayValue": "Mock running shoe"
+          }
+        },
+        "images": {
+          "primary": {
+            "medium": {
+              "url": "https://images.example.invalid/amazon/mock-1.jpg",
+              "width": 160,
+              "height": 160
+            }
+          }
+        },
+        "offersV2": null
+      }
+    ],
+    "totalResultCount": 1
+  }
+}

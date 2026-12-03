@@ -1,0 +1,19 @@
+{
+  "contractStatus": "proposed_not_target_native",
+  "retailer": "target",
+  "complete": true,
+  "items": [
+    {
+      "sourceProductId": "mock-target-1",
+      "name": "Mock household item",
+      "price": {
+        "amount": "12.49",
+        "currency": "USD"
+      },
+      "imageUrl": "https://images.example.invalid/target/1.jpg",
+      "productUrl": "https://products.example.invalid/target/1",
+      "availability": "in_stock",
+      "observedAt": "2026-12-03T11:00:00Z"
+    }
+  ]
+}

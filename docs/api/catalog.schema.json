@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RetailLens normalized catalog record",
+  "description": "Stored/indexed record, not a raw provider response. Conditional provenance and URL rules depend on sourceType. Runtime importer also enforces host allowlists, timestamp ordering, snapshot completeness and permission checks. Legacy records omit schemaVersion. Version 2 synthetic records carry mock adapter and contract provenance; authorized records do not use these mock fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "retailer",
+    "sourceType",
+    "sourceProductId",
+    "name",
+    "description",
+    "brand",
+    "category",
+    "department",
+    "tags",
+    "interests",
+    "styles",
+    "color",
+    "priceCents",
+    "currency",
+    "imageUrl",
+    "productUrl",
+    "popularity",
+    "inStock",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "\\S"
+    },
+    "sourceProductId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "\\S"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "\\S"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "\\S"
+    },
+    "brand": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "\\S"
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "\\S"
+    },
+    "department": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "\\S"
+    },
+    "color": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "pattern": "\\S"
+    },
+    "retailer": {
+      "type": "string",
+      "enum": ["walmart", "amazon", "target"]
+    },
+    "sourceType": {
+      "type": "string",
+      "enum": ["synthetic", "authorized"]
+    },
+    "priceCents": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "USD cents. Elasticsearch currently rejects values above 2147483647."
+    },
+    "currency": {
+      "const": "USD"
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "productUrl": {
+      "type": ["string", "null"]
+    },
+    "popularity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "inStock": {
+      "type": "boolean"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "maxLength": 100
+      }
+    },
+    "interests": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "maxLength": 100
+      }
+    },
+    "styles": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "maxLength": 100
+      }
+    },
+    "sourceCheckedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sourceExpiresAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "offerScope": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "schemaVersion": {
+      "const": 2
+    },
+    "sourceAdapter": {
+      "enum": ["mock-walmart-opd", "mock-amazon-creators", "mock-target-proposed"]
+    },
+    "sourceContractVersion": {
+      "const": "0.1.0"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "sourceType": {
+            "const": "authorized"
+          }
+        }
+      },
+      "then": {
+        "required": ["sourceCheckedAt", "sourceExpiresAt", "provider", "offerScope"],
+        "properties": {
+          "imageUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "productUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "imageUrl": {
+            "type": "string",
+            "pattern": "^/images/"
+          },
+          "productUrl": {
+            "type": "null"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": ["sourceCheckedAt"]
+            },
+            {
+              "required": ["sourceExpiresAt"]
+            },
+            {
+              "required": ["provider"]
+            },
+            {
+              "required": ["offerScope"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "required": ["schemaVersion"]
+          },
+          {
+            "required": ["sourceAdapter"]
+          },
+          {
+            "required": ["sourceContractVersion"]
+          }
+        ]
+      },
+      "then": {
+        "required": ["schemaVersion", "sourceAdapter", "sourceContractVersion"],
+        "properties": {
+          "sourceType": {
+            "const": "synthetic"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["schemaVersion"],
+        "properties": {
+          "retailer": {
+            "const": "walmart"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sourceAdapter": {
+            "const": "mock-walmart-opd"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["schemaVersion"],
+        "properties": {
+          "retailer": {
+            "const": "amazon"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sourceAdapter": {
+            "const": "mock-amazon-creators"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": ["schemaVersion"],
+        "properties": {
+          "retailer": {
+            "const": "target"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sourceAdapter": {
+            "const": "mock-target-proposed"
+          }
+        }
+      }
+    }
+  ]
+}

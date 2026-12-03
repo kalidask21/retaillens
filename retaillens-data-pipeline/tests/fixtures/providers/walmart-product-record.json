@@ -1,0 +1,13 @@
+{
+  "itemId": 900000001,
+  "offerId": "mock-offer-1",
+  "name": "Mock grocery product",
+  "salePrice": 2.49,
+  "brandName": "Mock brand",
+  "categoryPath": "Food/Produce",
+  "shortDescription": "Fictional mock only",
+  "mediumImage": "https://images.example.invalid/walmart/1.jpg",
+  "productUrlText": "/ip/mock-product/900000001",
+  "availableOnline": true,
+  "stock": "LimitedSupply"
+}

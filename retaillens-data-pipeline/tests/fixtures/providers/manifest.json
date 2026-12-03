@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "isMock": true,
+  "description": "Fictional offline payloads. No credentials, live offers or image downloads. Not accepted as authorized catalog input.",
+  "cases": [
+    {
+      "provider": "amazon",
+      "fixture": "amazon-search-request.json",
+      "schema": "amazon.schema.json",
+      "definition": "SearchRequest",
+      "valid": true,
+      "laterIngestionOutcome": "not_applicable"
+    },
+    {
+      "provider": "amazon",
+      "fixture": "amazon-get-request.json",
+      "schema": "amazon.schema.json",
+      "definition": "GetItemsRequest",
+      "valid": true,
+      "laterIngestionOutcome": "not_applicable"
+    },
+    {
+      "provider": "amazon",
+      "fixture": "amazon-search-response.json",
+      "schema": "amazon.schema.json",
+      "definition": "SearchResponse",
+      "valid": true,
+      "laterIngestionOutcome": "requires_enrichment_and_permission"
+    },
+    {
+      "provider": "amazon",
+      "fixture": "amazon-get-response.json",
+      "schema": "amazon.schema.json",
+      "definition": "GetItemsResponse",
+      "valid": true,
+      "laterIngestionOutcome": "requires_enrichment_and_permission"
+    },
+    {
+      "provider": "amazon",
+      "fixture": "amazon-get-alternate-envelope.json",
+      "schema": "amazon.schema.json",
+      "definition": "GetItemsResponse",
+      "valid": true,
+      "laterIngestionOutcome": "confirm_live_envelope_before_activation"
+    },
+    {
+      "provider": "amazon",
+      "fixture": "amazon-empty-response.json",
+      "schema": "amazon.schema.json",
+      "definition": "SearchResponse",
+      "valid": true,
+      "laterIngestionOutcome": "do_not_replace_complete_snapshot_from_search"
+    },
+    {
+      "provider": "amazon",
+      "fixture": "amazon-missing-offer.json",
+      "schema": "amazon.schema.json",
+      "definition": "SearchResponse",
+      "valid": true,
+      "laterIngestionOutcome": "quarantine_missing_price_and_stock"
+    },
+    {
+      "provider": "amazon",
+      "fixture": "amazon-partial-response.json",
+      "schema": "amazon.schema.json",
+      "definition": "GetItemsResponse",
+      "valid": true,
+      "laterIngestionOutcome": "fail_snapshot_completeness_check"
+    },
+    {
+      "provider": "amazon",
+      "fixture": "amazon-invalid-page-request.json",
+      "schema": "amazon.schema.json",
+      "definition": "SearchRequest",
+      "valid": false,
+      "laterIngestionOutcome": "not_applicable"
+    },
+    {
+      "provider": "target",
+      "fixture": "target-feed-request.json",
+      "schema": "target.schema.json",
+      "definition": "FeedRequest",
+      "valid": true,
+      "laterIngestionOutcome": "not_applicable"
+    },
+    {
+      "provider": "target",
+      "fixture": "target-feed-response.json",
+      "schema": "target.schema.json",
+      "definition": "FeedResponse",
+      "valid": true,
+      "laterIngestionOutcome": "requires_vendor_header_mapping_enrichment_and_permission"
+    },
+    {
+      "provider": "target",
+      "fixture": "target-missing-price.json",
+      "schema": "target.schema.json",
+      "definition": "FeedResponse",
+      "valid": true,
+      "laterIngestionOutcome": "quarantine_missing_price_and_stock"
+    },
+    {
+      "provider": "target",
+      "fixture": "target-incomplete-feed.json",
+      "schema": "target.schema.json",
+      "definition": "FeedResponse",
+      "valid": true,
+      "laterIngestionOutcome": "fail_snapshot_completeness_check"
+    },
+    {
+      "provider": "target",
+      "fixture": "target-invalid-price.json",
+      "schema": "target.schema.json",
+      "definition": "FeedResponse",
+      "valid": false,
+      "laterIngestionOutcome": "not_applicable"
+    },
+    {
+      "provider": "walmart",
+      "fixture": "walmart-catalog-query.json",
+      "schema": "walmart.schema.json",
+      "definition": "CatalogQuery",
+      "valid": true,
+      "laterIngestionOutcome": "not_applicable"
+    },
+    {
+      "provider": "walmart",
+      "fixture": "walmart-snapshot-response.json",
+      "schema": "walmart.schema.json",
+      "definition": "SnapshotResponse",
+      "valid": true,
+      "laterIngestionOutcome": "download_only_after_access_and_signed_host_validation"
+    },
+    {
+      "provider": "walmart",
+      "fixture": "walmart-product-record.json",
+      "schema": "walmart.schema.json",
+      "definition": "ProductRecord",
+      "valid": true,
+      "laterIngestionOutcome": "requires_timestamp_stock_scope_confirmation"
+    },
+    {
+      "provider": "walmart",
+      "fixture": "walmart-missing-offer.json",
+      "schema": "walmart.schema.json",
+      "definition": "ProductRecord",
+      "valid": true,
+      "laterIngestionOutcome": "quarantine_missing_price_and_stock"
+    },
+    {
+      "provider": "walmart",
+      "fixture": "walmart-empty-snapshot.json",
+      "schema": "walmart.schema.json",
+      "definition": "SnapshotResponse",
+      "valid": true,
+      "laterIngestionOutcome": "do_not_delete_prior_catalog_without_completeness_confirmation"
+    },
+    {
+      "provider": "walmart",
+      "fixture": "walmart-negative-price.json",
+      "schema": "walmart.schema.json",
+      "definition": "ProductRecord",
+      "valid": false,
+      "laterIngestionOutcome": "not_applicable"
+    },
+    {
+      "provider": "amazon",
+      "fixture": "amazon-map-restricted.json",
+      "schema": "amazon.schema.json",
+      "definition": "SearchResponse",
+      "valid": true,
+      "laterIngestionOutcome": "quarantine_restricted_price"
+    },
+    {
+      "provider": "amazon",
+      "fixture": "amazon-missing-image.json",
+      "schema": "amazon.schema.json",
+      "definition": "SearchResponse",
+      "valid": true,
+      "laterIngestionOutcome": "quarantine_missing_image"
+    },
+    {
+      "provider": "amazon",
+      "fixture": "amazon-multiple-offers.json",
+      "schema": "amazon.schema.json",
+      "definition": "SearchResponse",
+      "valid": true,
+      "laterIngestionOutcome": "require_explicit_offer_selection"
+    }
+  ]
+}

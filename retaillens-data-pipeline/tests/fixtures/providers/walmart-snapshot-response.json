@@ -1,0 +1,4 @@
+{
+  "product_snapshot_data": ["https://storage.example.invalid/mock-products.json.gz"],
+  "snapshot_date": "2026-12-03 11:00:00 UTC"
+}

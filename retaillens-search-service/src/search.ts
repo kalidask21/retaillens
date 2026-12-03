@@ -16,6 +16,9 @@ export type SearchParams = {
   cursor?: string;
 };
 export type Product = {
+  schemaVersion?: 2;
+  sourceAdapter?: 'mock-walmart-opd' | 'mock-amazon-creators' | 'mock-target-proposed';
+  sourceContractVersion?: '0.1.0';
   id: string;
   retailer: string;
   name: string;

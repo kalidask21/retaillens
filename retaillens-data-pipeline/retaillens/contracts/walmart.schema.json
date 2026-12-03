@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Walmart OPD access-specific catalog snapshot subset",
+  "description": "Selected fields for offline contract design, not an exhaustive vendor specification. Unknown response fields remain allowed. No source access is implied.",
+  "x-contract-status": "documented_subset_access_specific_file_framing_pending",
+  "x-sources": [
+    "https://www.walmart.io/docs/opd/stores/catalog-product-snapshot",
+    "https://www.walmart.io/docs/opd/recipe-register/catalog-product-snapshot"
+  ],
+  "$defs": {
+    "CatalogQuery": {
+      "type": "object",
+      "properties": {
+        "categoryId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "feedType": {
+          "const": "catalog"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "SnapshotResponse": {
+      "type": "object",
+      "properties": {
+        "product_snapshot_data": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "snapshot_date": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["product_snapshot_data", "snapshot_date"],
+      "additionalProperties": true
+    },
+    "ProductRecord": {
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "integer"
+        },
+        "offerId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "salePrice": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "brandName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "categoryPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shortDescription": {
+          "type": "string"
+        },
+        "longDescription": {
+          "type": "string"
+        },
+        "productImage": {
+          "type": "string",
+          "format": "uri"
+        },
+        "mediumImage": {
+          "type": "string",
+          "format": "uri"
+        },
+        "largeImage": {
+          "type": "string",
+          "format": "uri"
+        },
+        "productUrlText": {
+          "type": "string"
+        },
+        "availableOnline": {
+          "type": "boolean"
+        },
+        "stock": {
+          "type": "string"
+        }
+      },
+      "required": ["itemId"],
+      "additionalProperties": true
+    }
+  },
+  "x-contract-version": "0.1.0",
+  "x-reviewed-at": "2026-12-03",
+  "x-implementation": "offline-design-only"
+}

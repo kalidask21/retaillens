@@ -1,0 +1,13 @@
+{
+  "partnerTag": "mock-tag-20",
+  "marketplace": "www.amazon.com",
+  "keywords": "mock shoes",
+  "itemCount": 10,
+  "itemPage": 1,
+  "resources": [
+    "itemInfo.title",
+    "images.primary.medium",
+    "offersV2.listings.price",
+    "offersV2.listings.availability"
+  ]
+}

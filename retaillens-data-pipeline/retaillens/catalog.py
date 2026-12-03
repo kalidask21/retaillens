@@ -114,8 +114,29 @@ FIELDS = {
 }
 
 
+AUTHORIZED_FIELDS = {"sourceCheckedAt", "sourceExpiresAt", "provider", "offerScope"}
+
+
+MOCK_FIELDS = {"schemaVersion", "sourceAdapter", "sourceContractVersion"}
+
+
 def validate(p):
-    if set(p) != FIELDS:
+    expected = (
+        FIELDS | AUTHORIZED_FIELDS
+        if p.get("sourceType") == "authorized"
+        else set(FIELDS)
+    )
+    if p.get("schemaVersion") == 2:
+        from .mock_retailers import ADAPTERS, CONTRACT_VERSION
+
+        expected |= MOCK_FIELDS
+        if (
+            p.get("sourceType") != "synthetic"
+            or p.get("sourceAdapter") != ADAPTERS.get(p.get("retailer"))
+            or p.get("sourceContractVersion") != CONTRACT_VERSION
+        ):
+            raise ValueError("invalid mock schema provenance")
+    if set(p) != expected:
         raise ValueError("catalog fields mismatch")
     if p["retailer"] not in RETAILERS:
         raise ValueError("invalid retailer")
@@ -154,6 +175,24 @@ def validate(p):
     from datetime import datetime
 
     datetime.fromisoformat(p["updatedAt"].replace("Z", "+00:00"))
+    if p["sourceType"] == "authorized":
+        from .authorized import timestamp
+        from urllib.parse import urlsplit
+
+        for field in ("imageUrl", "productUrl"):
+            url = urlsplit(p[field])
+            if (
+                url.scheme != "https"
+                or not url.hostname
+                or url.username
+                or url.password
+            ):
+                raise ValueError("invalid authorized URL")
+        for field in ("provider", "offerScope"):
+            if not isinstance(p[field], str) or not p[field].strip():
+                raise ValueError(f"invalid {field}")
+        if timestamp(p["sourceCheckedAt"]) >= timestamp(p["sourceExpiresAt"]):
+            raise ValueError("invalid offer validity")
     return p
 
 

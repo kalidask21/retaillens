@@ -1,0 +1,5 @@
+{
+  "retailer": "target",
+  "registeredFeedRef": "mock-target-feed",
+  "mode": "complete_snapshot"
+}

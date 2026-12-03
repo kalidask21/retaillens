@@ -1,0 +1,511 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Amazon Creators API selected wire fields",
+  "description": "Selected fields for offline contract design, not an exhaustive vendor specification. Unknown response fields remain allowed. No source access is implied.",
+  "x-contract-status": "documented_subset_with_envelope_discrepancy",
+  "x-sources": [
+    "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/api-reference/operations/search-items",
+    "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/api-reference/operations/get-items",
+    "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/get-started/using-curl",
+    "https://affiliate-program.amazon.com/creatorsapi/docs/en-us/api-reference/resources/offersV2"
+  ],
+  "$defs": {
+    "SearchRequest": {
+      "type": "object",
+      "properties": {
+        "partnerTag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "marketplace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "itemCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "itemPage": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "searchIndex": {
+          "type": "string",
+          "minLength": 1
+        },
+        "keywords": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["partnerTag", "keywords"],
+      "additionalProperties": true
+    },
+    "GetItemsRequest": {
+      "type": "object",
+      "properties": {
+        "partnerTag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "marketplace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "itemIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "maxItems": 10
+        },
+        "itemIdType": {
+          "const": "ASIN"
+        }
+      },
+      "required": ["partnerTag", "itemIds"],
+      "additionalProperties": true
+    },
+    "SearchResponse": {
+      "type": "object",
+      "properties": {
+        "searchResult": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Item"
+                  }
+                },
+                "totalResultCount": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "searchURL": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": ["items"],
+              "additionalProperties": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": true,
+      "anyOf": [
+        {
+          "required": ["searchResult"]
+        },
+        {
+          "required": ["errors"]
+        }
+      ]
+    },
+    "GetItemsResponse": {
+      "type": "object",
+      "properties": {
+        "itemsResult": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Item"
+                  }
+                }
+              },
+              "required": ["items"],
+              "additionalProperties": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "itemResults": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Item"
+                  }
+                }
+              },
+              "required": ["items"],
+              "additionalProperties": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [],
+            "additionalProperties": true
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": true,
+      "anyOf": [
+        {
+          "required": ["itemsResult"]
+        },
+        {
+          "required": ["itemResults"]
+        },
+        {
+          "required": ["errors"]
+        }
+      ]
+    },
+    "Item": {
+      "type": "object",
+      "properties": {
+        "asin": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detailPageURL": {
+          "type": "string",
+          "format": "uri"
+        },
+        "images": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "primary": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "small": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "width": {
+                                  "type": "integer",
+                                  "minimum": 1
+                                },
+                                "height": {
+                                  "type": "integer",
+                                  "minimum": 1
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": true
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "medium": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "width": {
+                                  "type": "integer",
+                                  "minimum": 1
+                                },
+                                "height": {
+                                  "type": "integer",
+                                  "minimum": 1
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": true
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "large": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "url": {
+                                  "type": "string",
+                                  "format": "uri"
+                                },
+                                "width": {
+                                  "type": "integer",
+                                  "minimum": 1
+                                },
+                                "height": {
+                                  "type": "integer",
+                                  "minimum": 1
+                                }
+                              },
+                              "required": [],
+                              "additionalProperties": true
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": true
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "itemInfo": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "displayValue": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": true
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "features": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "displayValues": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": true
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "offersV2": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "listings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "price": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "money": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "amount": {
+                                        "type": "number",
+                                        "minimum": 0
+                                      },
+                                      "currency": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "displayAmount": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
+                                    },
+                                    "required": [],
+                                    "additionalProperties": true
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": true
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "availability": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": true
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "merchantInfo": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "name": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": true
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "isBuyBoxWinner": {
+                        "type": "boolean"
+                      },
+                      "violatesMAP": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": true
+                  }
+                }
+              },
+              "required": [],
+              "additionalProperties": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": ["asin"],
+      "additionalProperties": true
+    }
+  },
+  "x-contract-version": "0.1.0",
+  "x-reviewed-at": "2026-12-03",
+  "x-implementation": "offline-design-only"
+}

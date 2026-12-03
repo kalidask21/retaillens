@@ -1,0 +1,508 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RetailLens implemented catalog API",
+    "version": "1.0.0",
+    "description": "Documents implemented search, suggestions and health only. No ingestion HTTP, all-retailer request, real provider connection or expiry filtering is implied. Default catalog is synthetic. Profile CRUD is outside this catalog-focused document."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Local Fastify API"
+    },
+    {
+      "url": "/",
+      "description": "Same-origin deployment proxy (API routes only; actuator health is not necessarily proxied)"
+    }
+  ],
+  "paths": {
+    "/api/v1/search": {
+      "get": {
+        "operationId": "searchCatalog",
+        "tags": ["Catalog"],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/retailer"
+          },
+          {
+            "$ref": "#/components/parameters/q"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/profileId"
+          },
+          {
+            "$ref": "#/components/parameters/personalized"
+          },
+          {
+            "$ref": "#/components/parameters/brand"
+          },
+          {
+            "$ref": "#/components/parameters/minPriceCents"
+          },
+          {
+            "$ref": "#/components/parameters/maxPriceCents"
+          },
+          {
+            "$ref": "#/components/parameters/inStock"
+          },
+          {
+            "$ref": "#/components/parameters/bm25Only"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Retailer-scoped result page",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request correlation identifier",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["items", "total", "nextCursor", "tookMs"],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Product"
+                      }
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Exact PIT snapshot total, reused across cursor pages."
+                    },
+                    "nextCursor": {
+                      "type": ["string", "null"]
+                    },
+                    "tookMs": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or cursor",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request correlation identifier",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Demo profile not found",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request correlation identifier",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Search cursor expired; restart without a cursor",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request correlation identifier",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Catalog/dependency unavailable or incomplete search",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request correlation identifier",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/suggestions": {
+      "get": {
+        "operationId": "suggestQueries",
+        "tags": ["Catalog"],
+        "description": "Shares query validation with search, but cursor, limit and price/brand/stock filters do not affect suggestion retrieval. Empty q returns empty arrays.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/retailer"
+          },
+          {
+            "$ref": "#/components/parameters/q"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "$ref": "#/components/parameters/profileId"
+          },
+          {
+            "$ref": "#/components/parameters/personalized"
+          },
+          {
+            "$ref": "#/components/parameters/brand"
+          },
+          {
+            "$ref": "#/components/parameters/minPriceCents"
+          },
+          {
+            "$ref": "#/components/parameters/maxPriceCents"
+          },
+          {
+            "$ref": "#/components/parameters/inStock"
+          },
+          {
+            "$ref": "#/components/parameters/bm25Only"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Query phrases and empty product previews",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request correlation identifier",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["queries", "products"],
+                  "properties": {
+                    "queries": {
+                      "type": "array",
+                      "maxItems": 8,
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "products": {
+                      "type": "array",
+                      "maxItems": 0,
+                      "items": {
+                        "$ref": "#/components/schemas/Product"
+                      },
+                      "description": "Currently empty; product previews are not implemented."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or cursor",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request correlation identifier",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Demo profile not found",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request correlation identifier",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Catalog/dependency unavailable or incomplete search",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request correlation identifier",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/actuator/health": {
+      "get": {
+        "operationId": "checkSearchHealth",
+        "tags": ["Operations"],
+        "description": "Elasticsearch reachability only, not full ingestion/profile readiness.",
+        "responses": {
+          "200": {
+            "description": "Reachable",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request correlation identifier",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "const": "UP"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unreachable",
+            "headers": {
+              "X-Request-ID": {
+                "description": "Request correlation identifier",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "const": "DOWN"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "retailer": {
+        "name": "retailer",
+        "in": "query",
+        "required": true,
+        "description": "Exactly one retailer; all is unsupported.",
+        "schema": {
+          "type": "string",
+          "enum": ["walmart", "amazon", "target"]
+        }
+      },
+      "q": {
+        "name": "q",
+        "in": "query",
+        "required": false,
+        "description": "Search text; empty means browse. Trimmed and lowercased.",
+        "schema": {
+          "type": "string",
+          "maxLength": 200,
+          "default": ""
+        }
+      },
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "Search page size; suggestions always request up to eight phrases.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 24
+        }
+      },
+      "cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "description": "Opaque search cursor. Preserve original parameters; not used by suggestions.",
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        }
+      },
+      "profileId": {
+        "name": "profileId",
+        "in": "query",
+        "required": false,
+        "description": "Demo profile identifier, not authentication.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        }
+      },
+      "personalized": {
+        "name": "personalized",
+        "in": "query",
+        "required": false,
+        "description": "Apply explicit profile preferences when a profile ID is supplied.",
+        "schema": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "brand": {
+        "name": "brand",
+        "in": "query",
+        "required": false,
+        "description": "Exact search brand filter; ignored by suggestions.",
+        "schema": {
+          "type": "string",
+          "maxLength": 100
+        }
+      },
+      "minPriceCents": {
+        "name": "minPriceCents",
+        "in": "query",
+        "required": false,
+        "description": "Minimum search price in cents; ignored by suggestions.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "maxPriceCents": {
+        "name": "maxPriceCents",
+        "in": "query",
+        "required": false,
+        "description": "Maximum search price; must be >= minimum. Ignored by suggestions.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "inStock": {
+        "name": "inStock",
+        "in": "query",
+        "required": false,
+        "description": "Search availability filter; ignored by suggestions.",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      "bm25Only": {
+        "name": "bm25Only",
+        "in": "query",
+        "required": false,
+        "description": "Evaluation mode without preference/popularity boosts.",
+        "schema": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "schemas": {
+      "Product": {
+        "$ref": "./catalog.schema.json"
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code", "message", "requestId"],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "requestId": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "searchResult": {
+    "items": [
+      {
+        "asin": "MOCK000001",
+        "detailPageURL": "https://products.example.invalid/amazon/mock-1",
+        "itemInfo": {
+          "title": {
+            "displayValue": "Mock running shoe"
+          }
+        },
+        "images": null,
+        "offersV2": {
+          "listings": [
+            {
+              "price": {
+                "money": {
+                  "amount": 49.99,
+                  "currency": "USD"
+                }
+              },
+              "availability": {
+                "type": "IN_STOCK"
+              },
+              "merchantInfo": {
+                "name": "Mock seller"
+              },
+              "isBuyBoxWinner": true
+            }
+          ]
+        }
+      }
+    ],
+    "totalResultCount": 1
+  }
+}

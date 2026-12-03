@@ -43,6 +43,13 @@ def mapping(suggestions=False):
         popularity={"type": "float"},
         inStock={"type": "boolean"},
         updatedAt={"type": "date"},
+        sourceCheckedAt={"type": "date"},
+        sourceExpiresAt={"type": "date"},
+        provider={"type": "keyword"},
+        offerScope={"type": "keyword"},
+        schemaVersion={"type": "integer"},
+        sourceAdapter={"type": "keyword"},
+        sourceContractVersion={"type": "keyword"},
     )
     if suggestions:
         properties = {
@@ -171,7 +178,9 @@ class Elastic:
         )
 
 
-def ingest(path, elastic=None):
+def ingest(
+    path, elastic=None, *, catalog_alias=None, suggest_alias=None, before_publish=None
+):
     es = elastic or Elastic()
     path = Path(path)
     started = time.monotonic()
@@ -179,8 +188,8 @@ def ingest(path, elastic=None):
     version = str(time.time_ns()) + "-" + uuid.uuid4().hex[:6]
     catalog = "products-" + version
     suggestions = "suggestions-" + version
-    catalog_alias = os.getenv("CATALOG_INDEX", "products-read")
-    suggest_alias = os.getenv("SUGGEST_INDEX", "suggestions-read")
+    catalog_alias = catalog_alias or os.getenv("CATALOG_INDEX", "products-read")
+    suggest_alias = suggest_alias or os.getenv("SUGGEST_INDEX", "suggestions-read")
     db = None
     report = {
         "status": "running",
@@ -209,6 +218,20 @@ def ingest(path, elastic=None):
             for line_no, line in enumerate(f, 1):
                 try:
                     p = validate(json.loads(line))
+                    if p["sourceType"] == "authorized":
+                        expected = f"live-{p['retailer']}-"
+                        if (
+                            catalog_alias != expected + "products-read"
+                            or suggest_alias != expected + "suggestions-read"
+                            or before_publish is None
+                        ):
+                            raise ValueError(
+                                "authorized records require isolated import-authorized workflow"
+                            )
+                    elif catalog_alias.startswith("live-") or suggest_alias.startswith(
+                        "live-"
+                    ):
+                        raise ValueError("synthetic data cannot enter a live alias")
                     db.execute(
                         "INSERT INTO seen VALUES (?,?,?)",
                         (p["retailer"], p["sourceProductId"], p["id"]),
@@ -260,7 +283,8 @@ def ingest(path, elastic=None):
                         popularity=0,
                     )
                 # Deterministic synthetic query-frequency prior plus observed catalog popularity.
-                suggestion_rows[sid]["popularity"] += 1 + p["popularity"] / 1000
+                if p["sourceType"] == "synthetic":
+                    suggestion_rows[sid]["popularity"] += 1 + p["popularity"] / 1000
                 if len(batch) >= batch_size:
                     es.bulk(catalog, batch)
                     batch = []
@@ -275,6 +299,8 @@ def ingest(path, elastic=None):
             suggestion_rows
         ):
             raise ValueError("suggestion count mismatch")
+        if before_publish:
+            before_publish()
         # Both aliases move in one cluster-state operation. Existing PITs retain their old snapshot.
         es.request(
             "POST",
