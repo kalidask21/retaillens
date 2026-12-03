@@ -44,6 +44,8 @@ To refresh, use the same Compose command followed by `run --rm data-pipeline ref
 
 To pause compute costs, stop the backend VM and remove Cloud Run traffic/service as appropriate; disk/registry storage charges continue. To remove the entire isolated deployment, review and shut down the dedicated project in GCP. These destructive operations are deliberately not part of the deploy script.
 
+The public frontend check is `/health`; avoid `/healthz` because Cloud Run reserves some paths ending in `z`. See [Cloud Run reserved paths](https://docs.cloud.google.com/run/docs/known-issues#reserved_url_paths).
+
 ## Design references
 
 - [Cloud Run Direct VPC egress and network tags](https://docs.cloud.google.com/run/docs/configuring/vpc-direct-vpc)

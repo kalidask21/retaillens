@@ -71,6 +71,6 @@ gcloud run deploy retaillens --project="$project" --region="$region" --image="$i
   --cpu=1 --memory=512Mi --concurrency=40 --min-instances=0 --max-instances=2 --timeout=30 --port=8080 \
   --set-env-vars=SEARCH_API_HOST=10.42.0.10 --labels=app=retaillens,environment=demo --quiet
 url="$(gcloud run services describe retaillens --project="$project" --region="$region" --format='value(status.url)')"
-curl --fail --silent --show-error "$url/healthz"
+curl --fail --silent --show-error "$url/health"
 curl --fail --silent --show-error "$url/api/v1/search?q=cilantro&retailer=walmart&limit=1"
 printf '\nRetailLens deployed: %s\n' "$url"

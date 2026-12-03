@@ -8,7 +8,7 @@ server {
   add_header X-Content-Type-Options nosniff always;
   add_header Referrer-Policy no-referrer always;
 
-  location = /healthz {
+  location = /health {
     access_log off;
     return 200 'ok';
     add_header Content-Type text/plain;
