@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError, emptyPreferences, request, uniqueProducts } from './api';
 import type { Page, Preferences, Product, Profile, Retailer } from './api';
+import { RetailerSwitch } from './RetailerSwitch';
+import { SearchHelper } from './SearchHelper';
+import { Icon } from './Icon';
 
 function useDebounce<T>(value: T, delay: number) {
   const [result, setResult] = useState(value);
@@ -212,159 +215,111 @@ export default function App() {
     focused && q === input.trim().toLowerCase() ? suggestions.data?.queries || [] : [];
   return (
     <div className="app" data-theme={retailer}>
-      <header>
+      <header className="topbar">
         <a className="wordmark" href="/" aria-label="RetailLens home">
-          <span className="mark">◈</span> RetailLens<span className="lab">DISCOVERY LAB / 01</span>
+          <svg className="mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="m16 3 13 13-13 13L3 16 16 3Z" stroke="currentColor" strokeWidth="2" />
+            <path d="m16 10 6 6-6 6-6-6 6-6Z" fill="currentColor" />
+          </svg>
+          RetailLens
         </a>
-        <button ref={settingsButton} onClick={() => setSettings(true)} disabled={!advanced}>
-          Preferences <span aria-hidden="true">☷</span>
-        </button>
-      </header>
-      <main>
-        <section className="intro">
-          <div>
-            <p className="eyebrow">THREE RETAILERS. ONE SEARCH LAB.</p>
-            <h1>
-              Find your next
-              <br />
-              <em>everyday discovery.</em>
-            </h1>
-            <p className="description">
-              Explore a simulated catalog. Compare stores.
-              <br />
-              See how your preferences shape discovery.
-            </p>
-          </div>
-          <aside className="lab-note">
-            <span className="status-dot" /> PHASE 01<span>Lexical search</span>
-            <small>
-              Unofficial educational demo.
-              <br />
-              No retailer affiliation. All offers simulated.
-            </small>
-          </aside>
-        </section>
-        <nav className="retailers" aria-label="Choose retailer">
-          {(['walmart', 'amazon', 'target'] as Retailer[]).map((r, i) => (
-            <button
-              key={r}
-              aria-pressed={r === retailer}
-              onClick={() => {
-                setRetailer(r);
-                setFocused(false);
+        <div className="search-wrap">
+          <label className="sr-only" htmlFor="search">
+            SEARCH THE CATALOG
+          </label>
+          <div className="search-input">
+            <Icon name="search" />
+            <input
+              ref={searchInput}
+              id="search"
+              placeholder="Search products…"
+              maxLength={200}
+              value={input}
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded={choices.length > 0}
+              aria-controls="suggestions"
+              aria-activedescendant={active >= 0 ? `suggestion-${active}` : undefined}
+              onChange={(e) => {
+                setInput(e.target.value);
+                setActive(-1);
               }}
-            >
-              <span className="retailer-number">0{i + 1}</span>
-              {r[0].toUpperCase() + r.slice(1)}
-              <span className="retailer-arrow">↗</span>
-            </button>
-          ))}
-        </nav>
-        <section className="search-bar" aria-label="Catalog search">
-          <div className="search-wrap">
-            <label htmlFor="search">SEARCH THE CATALOG</label>
-            <div className="search-input">
-              <span aria-hidden="true">⌕</span>
-              <input
-                ref={searchInput}
-                id="search"
-                placeholder="Try cilantro, running shoes, headphones…"
-                value={input}
-                role="combobox"
-                aria-autocomplete="list"
-                aria-expanded={choices.length > 0}
-                aria-controls="suggestions"
-                aria-activedescendant={active >= 0 ? `suggestion-${active}` : undefined}
-                onChange={(e) => {
-                  setInput(e.target.value);
-                  setActive(-1);
-                }}
-                onFocus={() => setFocused(true)}
-                onBlur={() => setFocused(false)}
-                onKeyDown={(e) => {
-                  if (e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    setActive((v) => Math.min(v + 1, choices.length - 1));
-                  }
-                  if (e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    setActive((v) => Math.max(v - 1, 0));
-                  }
-                  if (e.key === 'Enter') {
-                    e.preventDefault();
-                    if (active >= 0 && choices[active]) choose(choices[active]);
-                    else setFocused(false);
-                  }
-                  if (e.key === 'Escape') setFocused(false);
-                }}
-              />
-              {input && (
-                <button aria-label="Clear search" onClick={() => setInput('')}>
-                  ×
-                </button>
-              )}
-            </div>
-            {choices.length > 0 && (
-              <ul id="suggestions" role="listbox" aria-label="Search suggestions">
-                {choices.map((s, i) => (
-                  <li
-                    key={s}
-                    id={`suggestion-${i}`}
-                    role="option"
-                    aria-selected={active === i}
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => choose(s)}
-                  >
-                    {s}
-                    <span>↗</span>
-                  </li>
-                ))}
-              </ul>
+              onFocus={() => setFocused(true)}
+              onBlur={() => setFocused(false)}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowDown') {
+                  e.preventDefault();
+                  setActive((v) => Math.min(v + 1, choices.length - 1));
+                }
+                if (e.key === 'ArrowUp') {
+                  e.preventDefault();
+                  setActive((v) => Math.max(v - 1, 0));
+                }
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  if (active >= 0 && choices[active]) choose(choices[active]);
+                  else setFocused(false);
+                }
+                if (e.key === 'Escape') setFocused(false);
+              }}
+            />
+            {input && (
+              <button aria-label="Clear search" onClick={() => setInput('')}>
+                ×
+              </button>
             )}
           </div>
-          <div className="result-count" aria-live="polite">
-            <strong>{results.data?.pages[0]?.total.toLocaleString() ?? '—'}</strong>
-            <span>matching records</span>
-          </div>
-        </section>
-        <div className="filters">
-          <label>
-            <input
-              type="checkbox"
-              checked={inStock}
-              onChange={(e) => setInStock(e.target.checked)}
-            />{' '}
-            In stock
-          </label>
-          <label>
-            Max demo price ${' '}
-            <input
-              aria-label="Maximum price in dollars"
-              type="number"
-              min="0"
-              step="1"
-              value={maxPrice}
-              onChange={(e) => setMaxPrice(e.target.value)}
-            />
-          </label>
-          <label>
-            Brand{' '}
-            <select value={brand} onChange={(e) => setBrand(e.target.value)}>
-              <option value="">All brands</option>
-              {['Meadow Lab', 'Stride Lab', 'Cedar Lab', 'Orbit Lab', 'Everyday Lab'].map((b) => (
-                <option key={b}>{b}</option>
+          {choices.length > 0 && (
+            <ul id="suggestions" role="listbox" aria-label="Search suggestions">
+              {choices.map((s, i) => (
+                <li
+                  key={s}
+                  id={`suggestion-${i}`}
+                  role="option"
+                  aria-selected={active === i}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => choose(s)}
+                >
+                  {s}
+                  <span>↗</span>
+                </li>
               ))}
-            </select>
-          </label>
-          <label className="personalization">
-            <input
-              type="checkbox"
-              checked={personalized}
-              onChange={(e) => setPersonalized(e.target.checked)}
-              disabled={!advanced}
-            />{' '}
-            Personalization {profile && personalized ? 'on' : '· anonymous baseline'}
-          </label>
+            </ul>
+          )}
+        </div>
+        <div className="header-actions">
+          <RetailerSwitch
+            value={retailer}
+            onChange={(value) => {
+              setRetailer(value);
+              setFocused(false);
+            }}
+          />
+          <button
+            className="icon-button"
+            aria-label="Preferences"
+            title="Preferences and filters"
+            ref={settingsButton}
+            onClick={() => setSettings(true)}
+            disabled={!advanced}
+          >
+            <Icon name="settings" />
+          </button>
+        </div>
+      </header>
+      <main>
+        <div className="catalog-meta">
+          <div className="result-count" aria-live="polite">
+            <strong>{results.data?.pages[0]?.total.toLocaleString() ?? '—'}</strong>{' '}
+            <span>products{q ? ` for “${q}”` : ''}</span>
+          </div>
+          <span
+            className="demo-note"
+            title="Unofficial educational demo. No retailer affiliation. Products and prices are simulated."
+          >
+            <span className="status-dot" />
+            Simulated catalog
+          </span>
         </div>
         {message && (
           <p className="notice" role="status">
@@ -412,10 +367,13 @@ export default function App() {
               : ''}
         </div>
       </main>
-      <footer>
-        <span>RetailLens / a search engineering lab</span>
-        <span>Synthetic catalog · original illustrations · no checkout</span>
-      </footer>
+      <SearchHelper
+        retailer={retailer}
+        onSearch={(query) => {
+          setInput(query);
+          setFocused(false);
+        }}
+      />
       <dialog
         ref={drawer}
         className="drawer"
@@ -435,6 +393,47 @@ export default function App() {
             Explicit choices gently influence relevant results. Saved locally to this demo’s
             PostgreSQL service. No account required.
           </p>
+          <h3 className="settings-label">Search settings</h3>
+          <div className="filters drawer-filters">
+            <label>
+              <input
+                type="checkbox"
+                checked={inStock}
+                onChange={(e) => setInStock(e.target.checked)}
+              />{' '}
+              In stock
+            </label>
+            <label>
+              Max price ${' '}
+              <input
+                aria-label="Maximum price in dollars"
+                type="number"
+                min="0"
+                step="1"
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(e.target.value)}
+              />
+            </label>
+            <label>
+              Brand{' '}
+              <select value={brand} onChange={(e) => setBrand(e.target.value)}>
+                <option value="">All brands</option>
+                {['Meadow Lab', 'Stride Lab', 'Cedar Lab', 'Orbit Lab', 'Everyday Lab'].map((b) => (
+                  <option key={b}>{b}</option>
+                ))}
+              </select>
+            </label>
+            <label className="personalization">
+              <input
+                type="checkbox"
+                checked={personalized}
+                onChange={(e) => setPersonalized(e.target.checked)}
+                disabled={!advanced}
+              />{' '}
+              Personalization
+            </label>
+          </div>
+          <h3 className="settings-label">Shopping preferences</h3>
           <form
             onSubmit={(e) => {
               e.preventDefault();

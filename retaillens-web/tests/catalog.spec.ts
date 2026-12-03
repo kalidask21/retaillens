@@ -30,7 +30,7 @@ test('real catalog: exact count, retailer isolation, scrolling and theme', async
       .getByTestId('product')
       .evaluateAll((nodes) => nodes.every((n) => n.getAttribute('data-retailer') === 'walmart')),
   ).toBe(true);
-  await page.getByRole('button', { name: /02 Amazon/ }).click();
+  await page.getByRole('radio', { name: 'Amazon', exact: true }).check();
   await expect(page.locator('.app')).toHaveAttribute('data-theme', 'amazon');
   await expect(page.getByTestId('product').first()).toHaveAttribute('data-retailer', 'amazon');
 });
@@ -113,7 +113,9 @@ test('saved preferences restore, anonymous results match and autocomplete suppor
   );
   await page.keyboard.press('Escape');
   await page.getByRole('combobox', { name: 'SEARCH THE CATALOG' }).fill('shoes');
+  await page.getByRole('button', { name: 'Preferences', exact: true }).click();
   await page.getByRole('checkbox', { name: /Personalization/ }).uncheck();
+  await page.keyboard.press('Escape');
   await expect
     .poll(() =>
       page
@@ -132,4 +134,27 @@ test('saved preferences restore, anonymous results match and autocomplete suppor
   await page.getByRole('button', { name: 'Reset & delete demo profile' }).click();
   await expect(page.getByRole('dialog')).not.toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('retaillens-profile-id'))).toBeNull();
+});
+
+test('minimal header, retailer switch and bottom chat search work together', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /everyday discovery/ })).toHaveCount(0);
+  await expect(page.locator('header').getByRole('link', { name: 'RetailLens home' })).toBeVisible();
+  await expect(page.getByRole('radio')).toHaveCount(3);
+  await page.getByRole('radio', { name: 'Target', exact: true }).check();
+  await expect(page.getByTestId('product').first()).toHaveAttribute('data-retailer', 'target');
+  await page.getByRole('textbox', { name: 'Message RetailLens' }).fill('Find running shoes');
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.getByRole('region', { name: 'RetailLens chat' })).toBeVisible();
+  await expect(page.getByRole('combobox', { name: 'SEARCH THE CATALOG' })).toHaveValue(
+    'running shoes',
+  );
+  await expect(page.getByTestId('product').first()).toContainText('running shoes');
+  await expect(page.getByRole('log')).toContainText('Searching Target');
+  await page.getByRole('button', { name: 'Close chat' }).click();
+  await expect(page.getByRole('region', { name: 'RetailLens chat' })).not.toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Message RetailLens' })).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await expect(page.getByRole('textbox', { name: 'Message RetailLens' })).toBeInViewport();
 });

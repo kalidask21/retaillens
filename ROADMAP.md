@@ -17,6 +17,7 @@ Accept 1a–1c together before adding autocomplete or profiles. The detailed fir
 - [x] 1e Prepare roughly 20 queries with proposed relevance judgments; obtain user approval and freeze versioned fixtures before tuning. Provide a reproducible benchmark harness and measured 10k baseline, comparing BM25-only, popularity and personalized ranking.
 - [x] 1f Benchmark 100k records; report latency, throughput, disk, relevance and exact-count cost, plus autocomplete latency.
 - [x] 1g Attempt 1M benchmarks after resource assessment; report measured results or resource limits/failures with reproduction steps.
+- [x] 1h Simplify the UX: compact logo/header, centered search, retailer brand switch, settings drawer and bottom catalog-chat composer. Verify phone/tablet/desktop layouts and chat-driven lexical search.
 - [ ] Phase 1 gate: user explicitly accepts the measured lexical baseline and any documented scale limitations before Phase 2 begins.
 
 Authorized-source adapter interfaces may report unavailable. Live integrations require separate authorization and do not block Phase 1. Full implementation and validation requirements remain in AGENTS.md.
