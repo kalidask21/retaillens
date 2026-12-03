@@ -17,3 +17,7 @@ data/
 .ruff_cache/
 
 **/deployment.local.json
+
+**/storybook-static/
+
+**/*.egg-info/

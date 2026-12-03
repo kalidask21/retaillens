@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Retailer } from './api';
 import { Icon } from './Icon';
+import { IconButton } from './components/IconButton';
+import { useVoiceInput } from './useVoiceInput';
 
 type Message = { role: 'user' | 'helper'; text: string };
 export function SearchHelper({
@@ -12,6 +14,7 @@ export function SearchHelper({
 }) {
   const [open, setOpen] = useState(false),
     [draft, setDraft] = useState('');
+  const voice = useVoiceInput(draft, setDraft);
   const [messages, setMessages] = useState<Message[]>([]);
   const log = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -25,6 +28,7 @@ export function SearchHelper({
       .replace(/^(?:find|show me|search for)\s+/i, '')
       .trim();
     if (!query) return;
+    voice.stop();
     onSearch(query);
     setMessages((previous) =>
       [
@@ -45,6 +49,7 @@ export function SearchHelper({
       aria-label="RetailLens search helper"
       onKeyDown={(event) => {
         if (event.key === 'Escape') {
+          voice.stop();
           setOpen(false);
           input.current?.focus();
         }
@@ -62,16 +67,14 @@ export function SearchHelper({
                 <span>Search helper · {label}</span>
               </div>
             </div>
-            <button
-              className="icon-button"
-              aria-label="Close chat"
+            <IconButton
+              icon="close"
+              label="Close chat"
               onClick={() => {
                 setOpen(false);
                 input.current?.focus();
               }}
-            >
-              <Icon name="close" />
-            </button>
+            />
           </div>
           <div className="chat-log" ref={log} role="log" aria-live="polite">
             <p className="chat-greeting">What are you looking for?</p>
@@ -108,15 +111,13 @@ export function SearchHelper({
           search(draft);
         }}
       >
-        <button
-          type="button"
+        <IconButton
+          icon="chat"
           className="chat-toggle"
-          aria-label={open ? 'Hide chat' : 'Open chat'}
+          label={open ? 'Hide chat' : 'Open chat'}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
-        >
-          <Icon name="chat" />
-        </button>
+        />
         <label className="sr-only" htmlFor="chat-message">
           Message RetailLens
         </label>
@@ -126,17 +127,29 @@ export function SearchHelper({
           placeholder="Ask RetailLens to find something…"
           maxLength={200}
           value={draft}
-          onChange={(event) => setDraft(event.target.value)}
+          onChange={(event) => {
+            voice.stop();
+            setDraft(event.target.value);
+          }}
         />
-        <button
+        <IconButton
+          icon="mic"
+          className="chat-mic"
+          label={voice.listening ? 'Stop voice input' : 'Start voice input'}
+          aria-pressed={voice.listening}
+          onClick={voice.toggle}
+        />
+        <IconButton
+          icon="arrow"
           type="submit"
           className="chat-send"
-          aria-label="Send message"
+          label="Send message"
           disabled={!draft.trim()}
-        >
-          <Icon name="arrow" />
-        </button>
+        />
       </form>
+      <div className="voice-status" role="status">
+        {voice.status}
+      </div>
     </aside>
   );
 }

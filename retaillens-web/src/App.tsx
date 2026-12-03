@@ -1,61 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { ApiError, emptyPreferences, request, uniqueProducts } from './api';
-import type { Page, Preferences, Product, Profile, Retailer } from './api';
+import type { Preferences, Profile, Retailer } from './api';
 import { RetailerSwitch } from './RetailerSwitch';
 import { SearchHelper } from './SearchHelper';
 import { Icon } from './Icon';
+import { IconButton } from './components/IconButton';
+import { ProductCard } from './components/ProductCard';
+import { useDebounce } from './hooks/useDebounce';
+import { useCatalogSearch, useCatalogSuggestions } from './hooks/useCatalog';
 
-function useDebounce<T>(value: T, delay: number) {
-  const [result, setResult] = useState(value);
-  useEffect(() => {
-    const timer = setTimeout(() => setResult(value), delay);
-    return () => clearTimeout(timer);
-  }, [value, delay]);
-  return result;
-}
-function Card({ product: p }: { product: Product }) {
-  const [failed, setFailed] = useState(false);
-  return (
-    <article className="product" data-testid="product" data-id={p.id} data-retailer={p.retailer}>
-      <div className="art">
-        {failed ? (
-          <span role="img" aria-label="Image unavailable">
-            ◇
-          </span>
-        ) : (
-          <img src={p.imageUrl} alt={p.name} loading="lazy" onError={() => setFailed(true)} />
-        )}
-        <span className="source">
-          {p.sourceType === 'synthetic' ? 'SIMULATED' : 'AUTHORIZED SOURCE'}
-        </span>
-      </div>
-      <div className="product-meta">
-        <span>{p.brand}</span>
-        <span>{p.retailer}</span>
-      </div>
-      <h2>{p.name}</h2>
-      <div className="price">
-        <strong>
-          {new Intl.NumberFormat('en-US', { style: 'currency', currency: p.currency }).format(
-            p.priceCents / 100,
-          )}
-        </strong>
-        <span>
-          {p.inStock ? 'In stock' : 'Out of stock'}
-          {p.sourceType === 'synthetic' ? ' · simulated' : ''}
-        </span>
-      </div>
-      {p.sourceType === 'authorized' && p.productUrl?.startsWith('https://') ? (
-        <a href={p.productUrl} target="_blank" rel="noopener noreferrer">
-          View source ↗
-        </a>
-      ) : (
-        <span className="offer-note">Demo price · not a real offer</span>
-      )}
-    </article>
-  );
-}
 const profileId = () => {
   let id = localStorage.getItem('retaillens-profile-id');
   if (!id) {
@@ -110,34 +64,13 @@ export default function App() {
   if (maxPrice) params.set('maxPriceCents', String(Math.round(Number(maxPrice) * 100)));
   if (brand) params.set('brand', brand);
   const key = ['search', params.toString(), profile?.revision];
-  const results = useInfiniteQuery({
-    queryKey: key,
-    initialPageParam: null as string | null,
-    queryFn: ({ pageParam, signal }) =>
-      request<Page>(
-        '/search?' + params + (pageParam ? '&cursor=' + encodeURIComponent(pageParam) : ''),
-        { signal },
-      ),
-    getNextPageParam: (last) => last.nextCursor || undefined,
-    retry: (count, e) => !(e instanceof ApiError && e.status < 500) && count < 2,
-    staleTime: Infinity,
-    gcTime: 0,
-  });
-  const suggestions = useQuery({
-    queryKey: ['suggestions', q, retailer, personalized, profile?.revision, profile?.id],
-    queryFn: ({ signal }) =>
-      request<{ queries: string[]; products: Product[] }>(
-        '/suggestions?' +
-          new URLSearchParams({
-            q,
-            retailer,
-            personalized: String(personalized),
-            ...(profile && personalized ? { profileId: profile.id } : {}),
-          }),
-        { signal },
-      ),
-    enabled: advanced && q.length > 0 && focused,
-    retry: 1,
+  const results = useCatalogSearch(params, profile?.revision);
+  const suggestions = useCatalogSuggestions({
+    q,
+    retailer,
+    personalized,
+    profile,
+    enabled: advanced && focused,
   });
   const items = uniqueProducts(results.data?.pages || []);
   const expired = results.error instanceof ApiError && results.error.code === 'CURSOR_EXPIRED';
@@ -295,16 +228,14 @@ export default function App() {
               setFocused(false);
             }}
           />
-          <button
-            className="icon-button"
-            aria-label="Preferences"
+          <IconButton
+            icon="settings"
+            label="Preferences"
             title="Preferences and filters"
             ref={settingsButton}
             onClick={() => setSettings(true)}
             disabled={!advanced}
-          >
-            <Icon name="settings" />
-          </button>
+          />
         </div>
       </header>
       <main>
@@ -356,7 +287,7 @@ export default function App() {
         )}
         <section className="grid" aria-label="Products">
           {items.map((p) => (
-            <Card key={p.id} product={p} />
+            <ProductCard key={p.id} product={p} />
           ))}
         </section>
         <div ref={sentinel} className="end" role="status">

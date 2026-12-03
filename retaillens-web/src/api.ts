@@ -32,6 +32,9 @@ export type Product = {
   imageUrl: string;
   productUrl: string | null;
   sourceType: 'synthetic' | 'authorized';
+  schemaVersion?: 2;
+  sourceAdapter?: 'mock-walmart-opd' | 'mock-amazon-creators' | 'mock-target-proposed';
+  sourceContractVersion?: '0.1.0';
   inStock: boolean;
 };
 export type Page = { items: Product[]; total: number; nextCursor: string | null; tookMs: number };

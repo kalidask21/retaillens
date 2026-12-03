@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import type { Retailer } from './api';
 
 const retailers: Retailer[] = ['walmart', 'amazon', 'target'];
@@ -54,6 +55,7 @@ export function RetailerSwitch({
   value: Retailer;
   onChange: (value: Retailer) => void;
 }) {
+  const groupName = useId();
   return (
     <fieldset
       className="retailer-switch"
@@ -66,7 +68,7 @@ export function RetailerSwitch({
         <label className="retailer-option" key={retailer}>
           <input
             type="radio"
-            name="retailer"
+            name={groupName}
             value={retailer}
             checked={value === retailer}
             onChange={() => onChange(retailer)}

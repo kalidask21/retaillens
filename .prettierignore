@@ -5,3 +5,5 @@
 data
 **/*.svg
 **/test-results
+
+**/storybook-static

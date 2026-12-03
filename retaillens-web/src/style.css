@@ -66,7 +66,7 @@ select:focus-visible {
 .app {
   --accent: #1768aa;
   --ink: #232d34;
-  --muted: #737d83;
+  --muted: #59656c;
   --paper: #fafbf9;
   --surface: #fff;
   --line: #e4e8e5;
@@ -848,4 +848,31 @@ main {
     animation: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+.chat-mic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--highlight);
+  color: var(--accent);
+}
+.chat-mic[aria-pressed='true'] {
+  background: #b42318;
+  color: white;
+}
+.voice-status:not(:empty) {
+  margin-top: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
 }
