@@ -1,6 +1,6 @@
 # Validation record — December 3, 2026
 
-Phase 1 implementation is complete. Baseline acceptance by the developer remains pending; Phase 2 has not started. Relevance fixture v1 was explicitly approved before the final measurements. The demo is restored to 10,000 records.
+Phase 1 implementation is complete. The developer accepted Phase 1 on December 3, 2026; Phase 2 has not started. Relevance fixture v1 was explicitly approved before the final measurements. The demo is restored to 10,000 records.
 
 ## Executed successfully
 

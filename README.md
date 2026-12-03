@@ -2,7 +2,7 @@
 
 An unofficial, local product discovery lab for learning search engineering. Walmart, Amazon and Target are retailer filters and original visual themes; this project has no affiliation with them. Every generated product, price and stock status is simulated. No checkout, real offers, scraping, embeddings or LLM calls.
 
-Phase 1 implementation is verified at 10k, 100k and 1M records. Local demo is restored to 10k. See the validation record for commands, measured evidence and limitations; developer acceptance remains pending before semantic work.
+Phase 1 implementation is verified at 10k, 100k and 1M records. Local demo is restored to 10k. See the validation record for commands, measured evidence and limitations; the developer accepted Phase 1 on December 3, 2026. Phase 2 semantic retrieval is next and has not started.
 
 ## Architecture
 

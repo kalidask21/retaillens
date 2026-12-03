@@ -1,7 +1,7 @@
 # RetailLens roadmap
 
-Current phase: 1 — lexical search. Status: Phase 1 implementation verified at 10k, 100k and 1M; developer baseline acceptance pending.
-Next unfinished milestone: explicitly accept the measured lexical baseline before Phase 2.
+Current phase: 1 — lexical search. Status: Phase 1 implementation verified at 10k, 100k and 1M; accepted by the developer on December 3, 2026.
+Next unfinished milestone: Phase 2 semantic retrieval, not yet started.
 
 ## First delivery: working lexical slice
 
@@ -18,7 +18,7 @@ Accept 1a–1c together before adding autocomplete or profiles. The detailed fir
 - [x] 1f Benchmark 100k records; report latency, throughput, disk, relevance and exact-count cost, plus autocomplete latency.
 - [x] 1g Attempt 1M benchmarks after resource assessment; report measured results or resource limits/failures with reproduction steps.
 - [x] 1h Simplify the UX: compact logo/header, centered search, retailer brand switch, settings drawer and bottom catalog-chat composer. Verify phone/tablet/desktop layouts and chat-driven lexical search.
-- [ ] Phase 1 gate: user explicitly accepts the measured lexical baseline and any documented scale limitations before Phase 2 begins.
+- [x] Phase 1 gate: developer accepted the lexical baseline and documented limitations on December 3, 2026.
 
 Authorized-source adapter interfaces may report unavailable. Live integrations require separate authorization and do not block Phase 1. Full implementation and validation requirements remain in AGENTS.md.
 
@@ -30,4 +30,4 @@ Authorized-source adapter interfaces may report unavailable. Live integrations r
 - [ ] 5 Agentic search: bounded tools, budgets, timeouts, tracing and safe fallbacks; retain the product grid.
 - [ ] 6 Cross-mode experimentation: shared queries, relevance and engagement measures, feature flags and observability.
 
-Session reminder: read AGENTS.md, report current phase and next unchecked milestone, and mark work complete only after verification. Update README and this roadmap after verified implementation milestones. The next search evolution is semantic retrieval, gated on explicit acceptance of the lexical baseline.
+Session reminder: read AGENTS.md, report current phase and next unchecked milestone, and mark work complete only after verification. Update README and this roadmap after verified implementation milestones. Phase 1 is accepted; the next search evolution is semantic retrieval. Begin Phase 2 only when requested.
