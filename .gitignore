@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+!**/.env.example
+**/node_modules/
+**/dist/
+**/target/
+**/*.tsbuildinfo
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+**/test-results/
+**/playwright-report/
+data/
+.DS_Store
