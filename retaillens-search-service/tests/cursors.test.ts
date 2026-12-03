@@ -50,3 +50,11 @@ test('API validates inputs before dependency access and emits request IDs', asyn
     await app.close();
   }
 });
+
+test('cursor bindings ignore query parameter insertion order', () => {
+  const c = new Cursors();
+  assert.equal(
+    c.binding({ q: 'shoes', retailer: 'walmart' }),
+    c.binding({ retailer: 'walmart', q: 'shoes' }),
+  );
+});

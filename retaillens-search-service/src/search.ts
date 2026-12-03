@@ -68,7 +68,12 @@ export function buildQuery(
   if (p.bm25Only) return query;
   const functions: estypes.QueryDslFunctionScoreContainer[] = [
     { weight: 1 },
-    { field_value_factor: { field: 'popularity', factor: suggest ? 0.0001 : 0.00005, missing: 0 } },
+    suggest
+      ? {
+          field_value_factor: { field: 'popularity', modifier: 'log1p', missing: 0 },
+          weight: 0.015,
+        }
+      : { field_value_factor: { field: 'popularity', factor: 0.00005, missing: 0 } },
   ];
   if (preferences) {
     for (const [field, values] of Object.entries({

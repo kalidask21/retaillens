@@ -59,8 +59,12 @@ export async function buildApp(options: { logger?: boolean; ttl?: number } = {})
     const problem =
       e instanceof Problem
         ? e
-        : e.validation || e.statusCode === 400
-          ? new Problem(400, 'INVALID_INPUT', 'Invalid request parameters or profile')
+        : e.validation || (e.statusCode !== undefined && e.statusCode >= 400 && e.statusCode < 500)
+          ? new Problem(
+              e.statusCode ?? 400,
+              'INVALID_INPUT',
+              'Invalid request parameters or profile',
+            )
           : new Problem(
               503,
               'SERVICE_UNAVAILABLE',

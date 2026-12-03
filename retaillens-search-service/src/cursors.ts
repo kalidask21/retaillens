@@ -11,7 +11,15 @@ export type CursorState = {
 export class Cursors {
   private key = randomBytes(32);
   binding(params: unknown): string {
-    return createHash('sha256').update(JSON.stringify(params)).digest('hex');
+    return createHash('sha256')
+      .update(
+        JSON.stringify(params, (_key, value) =>
+          value && typeof value === 'object' && !Array.isArray(value)
+            ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)))
+            : value,
+        ),
+      )
+      .digest('hex');
   }
   encode(state: CursorState): string {
     const body = Buffer.from(JSON.stringify(state)).toString('base64url');

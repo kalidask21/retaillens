@@ -13,3 +13,5 @@
 **/playwright-report/
 data/
 .DS_Store
+
+.ruff_cache/

@@ -16,7 +16,7 @@ test(
       const total = page.total;
       assert.ok(total > 24);
       const seen = new Set();
-      const firstCursor = page.nextCursor;
+      let firstCursor = page.nextCursor;
       for (;;) {
         assert.equal(page.total, total);
         for (const p of page.items) {
@@ -31,6 +31,7 @@ test(
         page = response.json();
       }
       assert.equal(seen.size, total);
+      firstCursor = (await app.inject(query)).json().nextCursor;
       const mismatch = await app.inject(
         '/api/v1/search?q=cilantro&retailer=target&limit=24&cursor=' +
           encodeURIComponent(firstCursor),
@@ -91,6 +92,11 @@ test(
       );
       assert.ok(strict.json().items.length);
       assert.ok(strict.json().items.every((p: { name: string }) => p.name.includes('dress shoes')));
+      const suggestionBaseline = await app.inject('/api/v1/suggestions?q=shoe&retailer=walmart');
+      const suggestionPersonal = await app.inject(
+        '/api/v1/suggestions?q=shoe&retailer=walmart&profileId=' + id,
+      );
+      assert.notDeepEqual(suggestionPersonal.json().queries, suggestionBaseline.json().queries);
       const anonymous = await app.inject(query + '&profileId=' + id + '&personalized=false');
       assert.deepEqual(anonymous.json().items, base.json().items);
       await app.inject({
@@ -112,6 +118,27 @@ test(
       await app.inject({ method: 'DELETE', url: '/api/v1/profiles/' + id });
       const missing = await app.inject('/api/v1/profiles/' + id);
       assert.equal(missing.statusCode, 404);
+      await app.close();
+    }
+  },
+);
+
+test(
+  'anonymous searches work when profile storage is unreachable',
+  { skip: !enabled },
+  async () => {
+    const original = process.env.DATABASE_URL;
+    process.env.DATABASE_URL = 'postgresql://unavailable:unavailable@localhost:1/unavailable';
+    const app = await buildApp();
+    if (original === undefined) delete process.env.DATABASE_URL;
+    else process.env.DATABASE_URL = original;
+    try {
+      const response = await app.inject(
+        '/api/v1/search?q=cilantro&retailer=walmart&personalized=false&profileId=ignored',
+      );
+      assert.equal(response.statusCode, 200, response.body);
+      assert.ok(response.json().total > 0);
+    } finally {
       await app.close();
     }
   },
