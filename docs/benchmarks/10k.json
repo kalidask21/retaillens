@@ -1,0 +1,638 @@
+{
+  "label": "10k",
+  "measuredAtUtc": "2026-12-03T09:50:22Z",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "fixtureVersion": "v1",
+  "judgmentsApproved": true,
+  "repeats": 10,
+  "queries": [
+    {
+      "q": "cilantro",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.785332802683115,
+          "p95Ms": 2.3206677287817,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 558
+        },
+        "popularity": {
+          "p50Ms": 1.6182288527488708,
+          "p95Ms": 2.1861251443624496,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 558
+        },
+        "personalized": {
+          "p50Ms": 1.7315829172730446,
+          "p95Ms": 1.8877498805522919,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 558
+        }
+      }
+    },
+    {
+      "q": "organic cilantro",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.5453752130270004,
+          "p95Ms": 1.8073748797178268,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 186
+        },
+        "popularity": {
+          "p50Ms": 1.6370001249015331,
+          "p95Ms": 1.835959032177925,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 186
+        },
+        "personalized": {
+          "p50Ms": 1.7527081072330475,
+          "p95Ms": 1.86849944293499,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 186
+        }
+      }
+    },
+    {
+      "q": "coriander",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.5077507123351097,
+          "p95Ms": 1.5652496367692947,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 558
+        },
+        "popularity": {
+          "p50Ms": 1.572249922901392,
+          "p95Ms": 1.6725417226552963,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 558
+        },
+        "personalized": {
+          "p50Ms": 1.9288328476250172,
+          "p95Ms": 2.1853335201740265,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 558
+        }
+      }
+    },
+    {
+      "q": "cilantro bunch",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.8209582194685936,
+          "p95Ms": 2.1322080865502357,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 372
+        },
+        "popularity": {
+          "p50Ms": 1.7563961446285248,
+          "p95Ms": 2.0939577370882034,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 372
+        },
+        "personalized": {
+          "p50Ms": 1.7659380100667477,
+          "p95Ms": 1.966416835784912,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 372
+        }
+      }
+    },
+    {
+      "q": "shoes",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.8726666457951069,
+          "p95Ms": 3.8558347150683403,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 926
+        },
+        "popularity": {
+          "p50Ms": 1.7327703535556793,
+          "p95Ms": 3.377208486199379,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 926
+        },
+        "personalized": {
+          "p50Ms": 1.8714377656579018,
+          "p95Ms": 2.1462496370077133,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 926
+        }
+      }
+    },
+    {
+      "q": "running shoes",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.6355626285076141,
+          "p95Ms": 2.875874750316143,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 371
+        },
+        "popularity": {
+          "p50Ms": 1.6223341226577759,
+          "p95Ms": 2.0867083221673965,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 371
+        },
+        "personalized": {
+          "p50Ms": 1.8237917684018612,
+          "p95Ms": 4.489167593419552,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 371
+        }
+      }
+    },
+    {
+      "q": "men's running shoes",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.524103805422783,
+          "p95Ms": 1.8318751826882362,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 186
+        },
+        "popularity": {
+          "p50Ms": 1.5956256538629532,
+          "p95Ms": 1.7164582386612892,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 186
+        },
+        "personalized": {
+          "p50Ms": 1.8555419519543648,
+          "p95Ms": 2.0348327234387398,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 186
+        }
+      }
+    },
+    {
+      "q": "women's running shoes",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.657999586313963,
+          "p95Ms": 1.7783334478735924,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "popularity": {
+          "p50Ms": 1.9543119706213474,
+          "p95Ms": 2.464459277689457,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "personalized": {
+          "p50Ms": 1.7890417948365211,
+          "p95Ms": 3.168792463839054,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        }
+      }
+    },
+    {
+      "q": "dress shoes",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.5796460211277008,
+          "p95Ms": 3.900250419974327,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 370
+        },
+        "popularity": {
+          "p50Ms": 1.6291458159685135,
+          "p95Ms": 2.0904168486595154,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 370
+        },
+        "personalized": {
+          "p50Ms": 1.6994788311421871,
+          "p95Ms": 1.8492499366402626,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 370
+        }
+      }
+    },
+    {
+      "q": "kids trail shoes",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.548541709780693,
+          "p95Ms": 1.7935000360012054,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "popularity": {
+          "p50Ms": 1.504187472164631,
+          "p95Ms": 1.8805423751473427,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "personalized": {
+          "p50Ms": 1.7319582402706146,
+          "p95Ms": 1.868375577032566,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        }
+      }
+    },
+    {
+      "q": "yoga leggings",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.5223748050630093,
+          "p95Ms": 3.1261667609214783,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "popularity": {
+          "p50Ms": 1.7688330262899399,
+          "p95Ms": 2.7770837768912315,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "personalized": {
+          "p50Ms": 1.8414370715618134,
+          "p95Ms": 2.7486253529787064,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        }
+      }
+    },
+    {
+      "q": "tee shirt",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.920000184327364,
+          "p95Ms": 3.83891724050045,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "popularity": {
+          "p50Ms": 1.8937918357551098,
+          "p95Ms": 2.1351249888539314,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "personalized": {
+          "p50Ms": 1.8891878426074982,
+          "p95Ms": 2.1019168198108673,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        }
+      }
+    },
+    {
+      "q": "wireless headphones",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.4630001969635487,
+          "p95Ms": 1.57158263027668,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "popularity": {
+          "p50Ms": 1.5278123319149017,
+          "p95Ms": 1.9789580255746841,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "personalized": {
+          "p50Ms": 1.6724788583815098,
+          "p95Ms": 1.9327504560351372,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        }
+      }
+    },
+    {
+      "q": "bluetooth speaker",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 2.091333270072937,
+          "p95Ms": 4.34499979019165,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "popularity": {
+          "p50Ms": 2.063833177089691,
+          "p95Ms": 2.363624982535839,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "personalized": {
+          "p50Ms": 2.185166347771883,
+          "p95Ms": 5.9315841645002365,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        }
+      }
+    },
+    {
+      "q": "kitchen towels",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.908020582050085,
+          "p95Ms": 2.5567924603819847,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "popularity": {
+          "p50Ms": 1.5083132311701775,
+          "p95Ms": 1.8828753381967545,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "personalized": {
+          "p50Ms": 1.6851252876222134,
+          "p95Ms": 2.224290743470192,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        }
+      }
+    },
+    {
+      "q": "coffee mug",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.4802701771259308,
+          "p95Ms": 1.7285002395510674,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "popularity": {
+          "p50Ms": 1.4900625683367252,
+          "p95Ms": 1.7583342269062996,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "personalized": {
+          "p50Ms": 1.912520732730627,
+          "p95Ms": 2.2327909246087074,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        }
+      }
+    },
+    {
+      "q": "family movie",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.5032710507512093,
+          "p95Ms": 3.6545004695653915,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "popularity": {
+          "p50Ms": 1.582666765898466,
+          "p95Ms": 2.02962476760149,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "personalized": {
+          "p50Ms": 1.7122495919466019,
+          "p95Ms": 4.643209278583527,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        }
+      }
+    },
+    {
+      "q": "board game",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.4778957702219486,
+          "p95Ms": 3.113958053290844,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "popularity": {
+          "p50Ms": 1.5798751264810562,
+          "p95Ms": 1.8131658434867859,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "personalized": {
+          "p50Ms": 1.6022706404328346,
+          "p95Ms": 1.7950832843780518,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        }
+      }
+    },
+    {
+      "q": "organic coffee",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.4858124777674675,
+          "p95Ms": 1.7440412193536758,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "popularity": {
+          "p50Ms": 1.418999396264553,
+          "p95Ms": 1.733042299747467,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        },
+        "personalized": {
+          "p50Ms": 1.8098540604114532,
+          "p95Ms": 1.8809158354997635,
+          "samples": 10,
+          "ndcgAt10": 1.0,
+          "mrr": 1.0,
+          "total": 185
+        }
+      }
+    },
+    {
+      "q": "purple quantum refrigerator",
+      "retailer": "walmart",
+      "modes": {
+        "bm25": {
+          "p50Ms": 1.575167290866375,
+          "p95Ms": 1.8787086009979248,
+          "samples": 10,
+          "emptyCorrect": true,
+          "total": 0
+        },
+        "popularity": {
+          "p50Ms": 1.465208362787962,
+          "p95Ms": 1.762458123266697,
+          "samples": 10,
+          "emptyCorrect": true,
+          "total": 0
+        },
+        "personalized": {
+          "p50Ms": 2.0018541254103184,
+          "p95Ms": 2.49287486076355,
+          "samples": 10,
+          "emptyCorrect": true,
+          "total": 0
+        }
+      }
+    }
+  ],
+  "searchSourceSha256": "237aece9d823f483e9234c1e57ea5c3d5d37593614c2228b55093788b88225af",
+  "catalogCount": 10000,
+  "indexStats": {
+    "docs": {
+      "count": 10000,
+      "deleted": 0,
+      "total_size_in_bytes": 3795770
+    },
+    "store": {
+      "size_in_bytes": 3795997,
+      "total_data_set_size_in_bytes": 3795997,
+      "reserved_in_bytes": 0
+    }
+  },
+  "autocomplete": {
+    "p50Ms": 0.9571253322064877,
+    "p95Ms": 1.1488329619169235,
+    "samples": 10
+  },
+  "exactCountComparison": {
+    "true": {
+      "p50Ms": 1.1657294817268848,
+      "p95Ms": 2.5903331115841866,
+      "samples": 10
+    },
+    "false": {
+      "p50Ms": 1.0467497631907463,
+      "p95Ms": 1.3521257787942886,
+      "samples": 10
+    }
+  }
+}

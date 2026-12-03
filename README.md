@@ -2,6 +2,8 @@
 
 An unofficial, local product discovery lab for learning search engineering. Walmart, Amazon and Target are retailer filters and original visual themes; this project has no affiliation with them. Every generated product, price and stock status is simulated. No checkout, real offers, scraping, embeddings or LLM calls.
 
+Phase 1 implementation is verified at 10k, 100k and 1M records. Local demo is restored to 10k. See the validation record for commands, measured evidence and limitations; developer acceptance remains pending before semantic work.
+
 ## Architecture
 
 - `retaillens-web/`: React, TypeScript, Vite, TanStack Query, IntersectionObserver cursor scrolling and original SVG illustrations.
@@ -91,7 +93,7 @@ python3 -m retaillens ingest
 python3 -m retaillens status
 ```
 
-From the repository root, `scripts/check.sh` runs format, unit and build checks. Use pinned Prettier for TypeScript/CSS/JSON/YAML/Markdown and Ruff for Python. Lockfiles pin transitive Node dependencies. Dockerfiles use fixed version tags, with no `latest` base tags.
+Install the Python developer tools with `python3 -m pip install -r retaillens-data-pipeline/requirements-dev.txt`. From the repository root, `scripts/check.sh` runs format, unit and build checks. Use pinned Prettier for TypeScript/CSS/JSON/YAML/Markdown and Ruff for Python. Lockfiles pin transitive Node dependencies. Dockerfiles use fixed version tags, with no `latest` base tags.
 
 ## Data publication and operations
 

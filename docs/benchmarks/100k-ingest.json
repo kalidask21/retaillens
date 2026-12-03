@@ -1,0 +1,30 @@
+{
+  "manifest": {
+    "count": 100000,
+    "seed": 42,
+    "generatorVersion": "1",
+    "generatedAt": "2026-01-01T00:00:00Z",
+    "sha256": "a72fda1abed35711cccbab520e80559d0cff09e835bce1d3afc148b18fb3b486",
+    "retailers": {
+      "walmart": 33334,
+      "amazon": 33333,
+      "target": 33333
+    },
+    "provenance": "Original synthetic data and locally authored SVG illustrations; no real offers."
+  },
+  "generationSeconds": 1.6376163745298982,
+  "ingest": {
+    "status": "complete",
+    "catalogIndex": "products-1796291207820586418-352097",
+    "suggestionIndex": "suggestions-1796291207820586418-352097",
+    "failures": [],
+    "count": 100000,
+    "retailers": {
+      "walmart": 33334,
+      "amazon": 33333,
+      "target": 33333
+    },
+    "elapsedSeconds": 5.303635253000039,
+    "documentsPerSecond": 18854.991949801657
+  }
+}

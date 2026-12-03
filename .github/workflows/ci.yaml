@@ -1,0 +1,28 @@
+name: Phase 1 checks
+on: [push, pull_request]
+jobs:
+  lexical:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.21.1'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --prefix retaillens-web && npm ci --prefix retaillens-search-service
+      - run: pip install -r retaillens-data-pipeline/requirements-dev.txt
+      - run: scripts/check.sh
+      - run: docker compose up -d --build --wait elasticsearch postgres search-service web
+      - run: docker compose run --rm data-pipeline generate --count 10000 --seed 42
+      - run: docker compose run --rm data-pipeline ingest
+      - run: RUN_ES_INTEGRATION=true python3 -m unittest discover -s tests -v
+        working-directory: retaillens-data-pipeline
+      - run: npm run test:integration --prefix retaillens-search-service
+      - run: npx --prefix retaillens-web playwright install --with-deps chromium
+      - run: npm run test:e2e --prefix retaillens-web
+      - if: failure()
+        run: docker compose logs --tail=100
+      - if: always()
+        run: docker compose down

@@ -1,0 +1,36 @@
+# Validation record — December 3, 2026
+
+Phase 1 implementation is complete. Baseline acceptance by the developer remains pending; Phase 2 has not started. Relevance fixture v1 was explicitly approved before the final measurements. The demo is restored to 10,000 records.
+
+## Executed successfully
+
+- Built all three Dockerfiles and started Elasticsearch, Kibana, PostgreSQL, Fastify and web with Compose. All five long-running services report healthy; published ports bind to localhost.
+- Ran documented Compose `generate --count 10000 --seed 42`, `ingest`, `refresh --source synthetic`, and `status` actions. Named pipeline storage survives separate one-shot containers.
+- Verified deterministic bytes/SHA-256 and exactly 10,000 records: Walmart 3,334, Amazon 3,333, Target 3,333. Validated explicit mappings, source-ID uniqueness and rejection of invalid prices/fabricated synthetic links.
+- Python: five unit tests plus one real-Elasticsearch integration test pass. The latter injects an indexing failure after concrete indices are created, checks that existing catalog/suggestion aliases remain unchanged, verifies the failure report and cleans only its own unpublished test indices.
+- Fastify: three unit/API-validation tests plus three real Elasticsearch/PostgreSQL integration tests pass. Covers exact snapshot count, full cursor traversal without duplicates, retailer isolation, price/stock filters, malformed/tampered/mismatched/expired cursors, parameter insertion order, profile save/reload/delete/revision, anonymous ranking restoration, preference-driven result/suggestion differences and query-intent precedence. Anonymous search succeeds with an unreachable profile database.
+- Frontend: TypeScript/Vite production build and two unit tests pass. Four Chromium Playwright tests pass: live cilantro count/images/scroll/isolation/theme; explicit expired-session restart preserving cards; mobile/dialog keyboard behavior; saved/restored/deleted preferences, anonymous restoration and autocomplete keyboard selection.
+- Prettier check, Ruff lint/format checks and `scripts/check.sh` pass. Both Node projects report zero npm audit advisories. Desktop (1440px) and mobile (390px) screenshots were inspected.
+- Generated, validated and indexed 100k and 1M records successfully, then ran the 20-query benchmark suite at all three sizes. Reports and methodological limits are in [BENCHMARKS.md](BENCHMARKS.md) and `benchmarks/*.json`. Final measurements use the same search-source hash and approved fixture version.
+
+## Reproduction
+
+```bash
+# Root: install Node dependencies and Python developer tools first; see README.
+scripts/check.sh
+(cd retaillens-data-pipeline && RUN_ES_INTEGRATION=true python3 -m unittest discover -s tests -v)
+(cd retaillens-search-service && npm run test:integration)
+(cd retaillens-web && npm run test:e2e)
+python3 scripts/scale.py --count 100000 --label 100k
+python3 scripts/benchmark.py --label 100k --repeats 10
+```
+
+## Issues found and resolved
+
+Initial checks caught an Elasticsearch sort-type mismatch, unit-test discovery including Playwright files, dependency advisories, and an empty JSON DELETE body in the benchmark cleanup. These were corrected and checks rerun. Scale review found autocomplete frequency could saturate the boost ceiling; logarithmic scaling now preserves room for profile boosts. The 1M cursor test exposed a test-order issue: traversing all hits outlasted its deliberately one-second cursor before testing mismatch. It now acquires a fresh cursor for that assertion, and the full suite passes.
+
+## Limits and pending checks
+
+Authorized retailer adapters intentionally report unavailable; no live data or provider credentials were used. Product previews in suggestions are optional and currently empty. Old indices are retained for cursors/rollback with manual cleanup documented. Concurrent pipeline refreshes sharing one volume are unsupported. No 5M, concurrent-load, production-security, container-vulnerability or real-user relevance evaluation was performed. Chromium is the tested browser; Firefox and WebKit were not run. The GitHub Actions workflow is included; its remote result is checked separately after pushing.
+
+A clean-clone run with separate volumes is the final delivery check and will be recorded here after completion.

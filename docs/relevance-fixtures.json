@@ -1,0 +1,687 @@
+{
+  "version": "v1",
+  "approved": true,
+  "grading": "3=direct template-family match; 0=unrelated. Variants in one template family share the grade. No-match queries are evaluated by empty results, not MRR/NDCG.",
+  "queries": [
+    {
+      "q": "cilantro",
+      "retailer": "walmart",
+      "relevantNames": [
+        "cilantro bunch",
+        "organic cilantro bunch",
+        "fresh coriander leaves cilantro"
+      ],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000003",
+          "name": "organic cilantro bunch \u2014 small lightweight green, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000006",
+          "name": "fresh coriander leaves cilantro \u2014 small lightweight green, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "organic cilantro",
+      "retailer": "walmart",
+      "relevantNames": ["organic cilantro bunch"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000003",
+          "name": "organic cilantro bunch \u2014 small lightweight green, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "coriander",
+      "retailer": "walmart",
+      "relevantNames": [
+        "cilantro bunch",
+        "organic cilantro bunch",
+        "fresh coriander leaves cilantro"
+      ],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000003",
+          "name": "organic cilantro bunch \u2014 small lightweight green, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000006",
+          "name": "fresh coriander leaves cilantro \u2014 small lightweight green, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "cilantro bunch",
+      "retailer": "walmart",
+      "relevantNames": ["cilantro bunch", "organic cilantro bunch"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000003",
+          "name": "organic cilantro bunch \u2014 small lightweight green, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "shoes",
+      "retailer": "walmart",
+      "relevantNames": [
+        "men's running shoes",
+        "women's running shoes",
+        "men's dress shoes",
+        "women's dress shoes",
+        "kids trail shoes"
+      ],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000012",
+          "name": "women's running shoes \u2014 small lightweight green, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000018",
+          "name": "women's dress shoes \u2014 small lightweight green, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000021",
+          "name": "kids trail shoes \u2014 small lightweight sand, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "running shoes",
+      "retailer": "walmart",
+      "relevantNames": ["men's running shoes", "women's running shoes"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000012",
+          "name": "women's running shoes \u2014 small lightweight green, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "men's running shoes",
+      "retailer": "walmart",
+      "relevantNames": ["men's running shoes"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "women's running shoes",
+      "retailer": "walmart",
+      "relevantNames": ["women's running shoes"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000012",
+          "name": "women's running shoes \u2014 small lightweight green, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "dress shoes",
+      "retailer": "walmart",
+      "relevantNames": ["men's dress shoes", "women's dress shoes"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000018",
+          "name": "women's dress shoes \u2014 small lightweight green, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "kids trail shoes",
+      "retailer": "walmart",
+      "relevantNames": ["kids trail shoes"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000021",
+          "name": "kids trail shoes \u2014 small lightweight sand, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "yoga leggings",
+      "retailer": "walmart",
+      "relevantNames": ["women's yoga leggings"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000024",
+          "name": "women's yoga leggings \u2014 small lightweight black, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "tee shirt",
+      "retailer": "walmart",
+      "relevantNames": ["men's cotton tee shirt t-shirt"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000027",
+          "name": "men's cotton tee shirt t-shirt \u2014 small lightweight red, edition 1",
+          "grade": 3
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "wireless headphones",
+      "retailer": "walmart",
+      "relevantNames": ["wireless headphones"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 3
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "bluetooth speaker",
+      "retailer": "walmart",
+      "relevantNames": ["portable bluetooth speaker"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000033",
+          "name": "portable bluetooth speaker \u2014 small lightweight black, edition 1",
+          "grade": 3
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "kitchen towels",
+      "retailer": "walmart",
+      "relevantNames": ["reusable kitchen towels"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000036",
+          "name": "reusable kitchen towels \u2014 small lightweight black, edition 1",
+          "grade": 3
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "coffee mug",
+      "retailer": "walmart",
+      "relevantNames": ["ceramic coffee mug"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000039",
+          "name": "ceramic coffee mug \u2014 small lightweight white, edition 1",
+          "grade": 3
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "family movie",
+      "retailer": "walmart",
+      "relevantNames": ["family movie collection"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000042",
+          "name": "family movie collection \u2014 small lightweight sand, edition 1",
+          "grade": 3
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "board game",
+      "retailer": "walmart",
+      "relevantNames": ["strategy board game"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000045",
+          "name": "strategy board game \u2014 small lightweight green, edition 1",
+          "grade": 3
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "organic coffee",
+      "retailer": "walmart",
+      "relevantNames": ["organic ground coffee"],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000048",
+          "name": "organic ground coffee \u2014 small lightweight white, edition 1",
+          "grade": 3
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    },
+    {
+      "q": "purple quantum refrigerator",
+      "retailer": "walmart",
+      "relevantNames": [],
+      "candidates": [
+        {
+          "id": "walmart-v1-42-000000000",
+          "name": "cilantro bunch \u2014 small lightweight sand, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000009",
+          "name": "men's running shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000015",
+          "name": "men's dress shoes \u2014 small lightweight blue, edition 1",
+          "grade": 0
+        },
+        {
+          "id": "walmart-v1-42-000000030",
+          "name": "wireless headphones \u2014 small lightweight red, edition 1",
+          "grade": 0
+        }
+      ],
+      "explanation": "Direct query intent; grade variants by their normalized template family."
+    }
+  ],
+  "approvedOn": "2026-12-03"
+}
