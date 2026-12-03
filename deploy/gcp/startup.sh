@@ -32,8 +32,12 @@ printf "[Unit]\nRequiresMountsFor=/mnt/retaillens-data\n" > /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable docker
 systemctl start docker
-printf 'vm.max_map_count=262144\n' > /etc/sysctl.d/99-retaillens.conf
+printf 'vm.max_map_count=262144\nnet.ipv4.ip_forward=1\n' > /etc/sysctl.d/99-z-retaillens.conf
 sysctl --system
+# Applying host sysctl defaults after Docker starts can reset forwarding to zero.
+sysctl -w net.ipv4.ip_forward=1
+# Fail quickly at the actual Docker-network seam instead of waiting for npm retries.
+docker run --rm node:22.21.1-alpine3.22 wget -T 15 -q -O /dev/null https://registry.npmjs.org/fastify
 if [[ ! -d /opt/retaillens/.git ]]; then git clone https://github.com/kalidask21/retaillens.git /opt/retaillens; fi
 cd /opt/retaillens
 git fetch origin "$revision"

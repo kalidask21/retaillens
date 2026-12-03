@@ -24,7 +24,7 @@ gcloud auth login
 deploy/gcp/deploy.sh retaillens-lab-kk-20261203
 ```
 
-The script enables APIs, ensures networking/registry/identities, creates the VM or updates its startup revision, builds the frontend in Cloud Build, waits for the backend and deploys Cloud Run. The initial dataset is 10k deterministic synthetic products. Startup skips seeding when the catalog alias already exists. Secrets are generated on the VM and never embedded in source, image builds or browser configuration.
+The script enables APIs, ensures networking/registry/identities, creates the VM or updates its startup revision, builds the frontend in Cloud Build, waits for the backend and deploys Cloud Run. Startup explicitly preserves IPv4 forwarding and probes registry access inside Docker before building dependencies. The initial dataset is 10k deterministic synthetic products. Startup skips seeding when the catalog alias already exists. Secrets are generated on the VM and never embedded in source, image builds or browser configuration.
 
 The frontend image uses `Dockerfile.gcp`, which bakes `/api/v1` as its public API URL. `nginx.gcp.conf.template` receives the private backend host/port at runtime. The local Dockerfiles and localhost Compose stack remain independently runnable.
 
