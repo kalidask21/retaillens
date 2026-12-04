@@ -464,7 +464,7 @@ main {
   border-radius: 12px;
   color: var(--accent);
 }
-.chat-composer input {
+.chat-composer textarea {
   width: 100%;
   min-width: 0;
   padding: 12px 4px;
@@ -473,7 +473,7 @@ main {
   font-size: 13px;
   outline: none;
 }
-.chat-composer input:focus-visible {
+.chat-composer textarea:focus-visible {
   outline: none;
 }
 .chat-composer:focus-within {
@@ -815,7 +815,7 @@ main {
     min-height: 56px;
     border-radius: 17px;
   }
-  .chat-composer input {
+  .chat-composer textarea {
     font-size: 12px;
   }
   .chat-toggle {
@@ -875,4 +875,103 @@ main {
   background: var(--surface);
   color: var(--ink);
   font-size: 12px;
+}
+
+.product-retailer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.product-retailer .brand-mark {
+  width: 16px;
+  height: 16px;
+}
+.product-details {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  font-size: 11px;
+}
+.product-details summary {
+  padding: 10px 0;
+  cursor: pointer;
+  color: var(--ink);
+}
+.product-details p {
+  color: var(--muted);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.product-details dl {
+  margin: 0 0 10px;
+}
+.product-details dl > div {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 8px;
+  margin: 6px 0;
+}
+.product-details dt {
+  color: var(--muted);
+}
+.product-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.product-stale {
+  font-weight: 600;
+}
+.chat-composer textarea {
+  display: block;
+  color: var(--ink);
+  font-family: inherit;
+  resize: none;
+  min-height: 42px;
+  max-height: 96px;
+  line-height: 1.5;
+}
+.chat-composer.is-listening {
+  border-color: #b42318;
+}
+.chat-turn {
+  margin-top: 18px;
+}
+.chat-turn:first-child {
+  margin-top: 0;
+}
+.chat-turn.user {
+  text-align: right;
+}
+.chat-speaker {
+  display: block;
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 600;
+}
+.chat-speaker > span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.chat-turn .chat-message {
+  text-align: left;
+  margin-top: 5px;
+  white-space: pre-wrap;
+}
+.chat-turn.user .chat-message {
+  background: var(--ink);
+  color: var(--surface);
+  border-bottom-right-radius: 3px;
+}
+.chat-turn.helper .chat-message {
+  background: var(--highlight);
+  border-bottom-left-radius: 3px;
+}
+.chat-clear {
+  border: 0;
+  background: transparent;
+  padding: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.chat-welcome {
+  padding: 12px 0;
 }

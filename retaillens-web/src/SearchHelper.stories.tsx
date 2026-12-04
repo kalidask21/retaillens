@@ -7,7 +7,7 @@ const meta = {
   args: { retailer: 'walmart', onSearch: fn() },
   decorators: [
     (Story) => (
-      <div style={{ minHeight: 640 }}>
+      <div style={{ minHeight: 640, position: 'relative', transform: 'translateZ(0)' }}>
         <Story />
       </div>
     ),

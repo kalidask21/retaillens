@@ -36,6 +36,13 @@ export type Product = {
   sourceAdapter?: 'mock-walmart-opd' | 'mock-amazon-creators' | 'mock-target-proposed';
   sourceContractVersion?: '0.1.0';
   inStock: boolean;
+  description?: string;
+  color?: string;
+  updatedAt?: string;
+  provider?: string;
+  offerScope?: string;
+  sourceCheckedAt?: string;
+  sourceExpiresAt?: string;
 };
 export type Page = { items: Product[]; total: number; nextCursor: string | null; tookMs: number };
 export type Preferences = {

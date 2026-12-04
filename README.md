@@ -8,6 +8,8 @@ Phase 1 implementation is verified at 10k, 100k and 1M records. Local demo is re
 
 ## Architecture
 
+View the current [architecture diagram](docs/diagrams/architecture.html) and [search sequence](docs/diagrams/search-sequence.html) as standalone, offline HTML.
+
 - `retaillens-web/`: React, TypeScript, Vite, TanStack Query, IntersectionObserver cursor scrolling and original SVG illustrations.
 - `retaillens-search-service/`: Fastify, TypeScript, official Elasticsearch JavaScript client, signed PIT cursors and PostgreSQL demo profiles.
 - `retaillens-data-pipeline/`: Python 3.12, streaming deterministic NDJSON, validation, SQLite-backed deduplication, retried bulk indexing and atomic alias publication.
@@ -140,3 +142,5 @@ API reference: [ingestion process, schema design and all-retailer retrieval](doc
 Provider design: [retailer request/response subsets, field mappings and offline mocks](docs/PROVIDER-CONTRACTS.md), with [official-source evidence](docs/RETAILER-SOURCES.md). Walmart and Amazon use documented subsets; Target remains an explicitly proposed feed handoff pending its approved native contract.
 
 Schema-v2 synthetic reingestion: [mock retailer normalization and refresh](docs/MOCK-REINGESTION.md). Run `docker compose run --rm data-pipeline refresh --source mock-retailers --count 10000 --seed 42` after starting PostgreSQL/Elasticsearch and rebuilding the pipeline. It persists a separate synthetic PostgreSQL snapshot and refreshes the synthetic search aliases; all products remain simulated.
+
+The web now renders schema-aware product details for all three retailers and a reusable conversation-style `Chat` component with editable voice input, retailer-attributed messages and keyboard controls. Preview product and voice states in Storybook under Catalog/ProductCard and Conversation/Chat.

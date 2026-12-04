@@ -158,3 +158,37 @@ test('minimal header, retailer switch and bottom chat search work together', asy
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.getByRole('textbox', { name: 'Message RetailLens' })).toBeInViewport();
 });
+
+test('schema-v2 retailer details and conversation voice drafts', async ({ page }) => {
+  await page.addInitScript(() => {
+    class MockRecognition {
+      onresult: ((event: { results: { transcript: string }[][] }) => void) | null = null;
+      start() {
+        this.onresult?.({ results: [[{ transcript: 'headphones' }]] });
+      }
+      stop() {}
+      abort() {}
+    }
+    Object.defineProperty(window, 'SpeechRecognition', { value: MockRecognition });
+  });
+  await page.goto('/');
+  for (const retailer of ['Walmart', 'Amazon', 'Target']) {
+    await page.getByRole('radio', { name: retailer, exact: true }).check();
+    const first = page.getByTestId('product').first();
+    await expect(first).toHaveAttribute('data-retailer', retailer.toLowerCase());
+    const details = first.locator('details');
+    if (!(await details.evaluate((node) => (node as HTMLDetailsElement).open))) {
+      await details.getByText('Product details', { exact: true }).click();
+    }
+    await expect(details).toContainText(`${retailer} demo catalog`);
+    await expect(details).toContainText('Catalog date');
+  }
+  await page.getByRole('button', { name: 'Start voice input' }).click();
+  const composer = page.getByRole('textbox', { name: 'Message RetailLens' });
+  await expect(composer).toHaveValue('headphones');
+  await expect(page.getByRole('log')).not.toContainText('Searching Target');
+  await composer.press('Enter');
+  await expect(page.getByRole('log')).toContainText('Searching Target for “headphones”');
+  await page.getByRole('button', { name: 'Clear', exact: true }).click();
+  await expect(page.getByText('What can I help you find?')).toBeVisible();
+});

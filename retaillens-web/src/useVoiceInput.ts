@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 type Recognition = {
   lang: string;
@@ -34,7 +34,7 @@ export function useVoiceInput(draft: string, onChange: (text: string) => void) {
     [],
   );
 
-  function stop() {
+  const stop = useCallback(() => {
     const recognition = active.current;
     active.current = null;
     if (recognition) {
@@ -43,7 +43,7 @@ export function useVoiceInput(draft: string, onChange: (text: string) => void) {
     }
     setListening(false);
     setStatus('');
-  }
+  }, []);
   function toggle() {
     if (active.current) {
       stop();

@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Retailer } from './api';
-import { Icon } from './Icon';
-import { IconButton } from './components/IconButton';
+import { Chat, type ChatMessage } from './components/Chat';
 import { useVoiceInput } from './useVoiceInput';
 
-type Message = { role: 'user' | 'helper'; text: string };
 export function SearchHelper({
   retailer,
   onSearch,
@@ -12,16 +10,17 @@ export function SearchHelper({
   retailer: Retailer;
   onSearch: (query: string) => void;
 }) {
-  const [open, setOpen] = useState(false),
-    [draft, setDraft] = useState('');
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState('');
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const voice = useVoiceInput(draft, setDraft);
-  const [messages, setMessages] = useState<Message[]>([]);
-  const log = useRef<HTMLDivElement>(null);
-  const input = useRef<HTMLInputElement>(null);
-  const label = retailer[0].toUpperCase() + retailer.slice(1);
+  const previousRetailer = useRef(retailer);
   useEffect(() => {
-    if (log.current) log.current.scrollTop = log.current.scrollHeight;
-  }, [messages, open]);
+    if (previousRetailer.current !== retailer) {
+      voice.stop();
+      previousRetailer.current = retailer;
+    }
+  }, [retailer, voice.stop]);
   function search(text: string) {
     const query = text
       .trim()
@@ -30,126 +29,53 @@ export function SearchHelper({
     if (!query) return;
     voice.stop();
     onSearch(query);
+    const label = retailer[0].toUpperCase() + retailer.slice(1);
     setMessages((previous) =>
       [
         ...previous,
-        { role: 'user' as const, text: text.trim() },
+        { id: crypto.randomUUID(), role: 'user' as const, text: text.trim(), retailer },
         {
+          id: crypto.randomUUID(),
           role: 'helper' as const,
           text: `Searching ${label} for “${query}”. You’ll find the matching products above.`,
+          retailer,
         },
-      ].slice(-12),
+      ].slice(-24),
     );
     setDraft('');
     setOpen(true);
   }
+  const close = () => {
+    voice.stop();
+    setOpen(false);
+  };
   return (
-    <aside
-      className="chat-dock"
-      aria-label="RetailLens search helper"
-      onKeyDown={(event) => {
-        if (event.key === 'Escape') {
-          voice.stop();
-          setOpen(false);
-          input.current?.focus();
-        }
+    <Chat
+      retailer={retailer}
+      open={open}
+      messages={messages}
+      draft={draft}
+      listening={voice.listening}
+      voiceStatus={voice.status}
+      onDraftChange={(text) => {
+        voice.stop();
+        setDraft(text);
       }}
-    >
-      {open && (
-        <section className="chat-panel" aria-label="RetailLens chat">
-          <div className="chat-heading">
-            <div>
-              <span className="chat-avatar">
-                <Icon name="chat" />
-              </span>
-              <div>
-                <strong>RetailLens</strong>
-                <span>Search helper · {label}</span>
-              </div>
-            </div>
-            <IconButton
-              icon="close"
-              label="Close chat"
-              onClick={() => {
-                setOpen(false);
-                input.current?.focus();
-              }}
-            />
-          </div>
-          <div className="chat-log" ref={log} role="log" aria-live="polite">
-            <p className="chat-greeting">What are you looking for?</p>
-            {messages.length === 0 ? (
-              <>
-                <p className="chat-description">Tell me a product. I’ll find it in the catalog.</p>
-                <div className="chat-examples">
-                  {['Running shoes', 'Cilantro', 'Headphones'].map((query) => (
-                    <button key={query} onClick={() => search(query)}>
-                      {query}
-                      <span aria-hidden="true">↗</span>
-                    </button>
-                  ))}
-                </div>
-              </>
-            ) : (
-              messages.map((message, index) => (
-                <p key={index} className={`chat-message ${message.role}`}>
-                  <span className="sr-only">
-                    {message.role === 'user' ? 'You' : 'RetailLens'}:{' '}
-                  </span>
-                  {message.text}
-                </p>
-              ))
-            )}
-          </div>
-          <p className="chat-footnote">Searches this simulated catalog.</p>
-        </section>
-      )}
-      <form
-        className="chat-composer"
-        onSubmit={(event) => {
-          event.preventDefault();
-          search(draft);
-        }}
-      >
-        <IconButton
-          icon="chat"
-          className="chat-toggle"
-          label={open ? 'Hide chat' : 'Open chat'}
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        />
-        <label className="sr-only" htmlFor="chat-message">
-          Message RetailLens
-        </label>
-        <input
-          ref={input}
-          id="chat-message"
-          placeholder="Ask RetailLens to find something…"
-          maxLength={200}
-          value={draft}
-          onChange={(event) => {
-            voice.stop();
-            setDraft(event.target.value);
-          }}
-        />
-        <IconButton
-          icon="mic"
-          className="chat-mic"
-          label={voice.listening ? 'Stop voice input' : 'Start voice input'}
-          aria-pressed={voice.listening}
-          onClick={voice.toggle}
-        />
-        <IconButton
-          icon="arrow"
-          type="submit"
-          className="chat-send"
-          label="Send message"
-          disabled={!draft.trim()}
-        />
-      </form>
-      <div className="voice-status" role="status">
-        {voice.status}
-      </div>
-    </aside>
+      onSend={search}
+      onToggle={() => {
+        if (open) close();
+        else setOpen(true);
+      }}
+      onClose={close}
+      onClear={() => {
+        voice.stop();
+        setMessages([]);
+        setDraft('');
+      }}
+      onVoiceToggle={() => {
+        setOpen(true);
+        voice.toggle();
+      }}
+    />
   );
 }

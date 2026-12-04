@@ -10,7 +10,7 @@ React + TypeScript + Vite. Keep the existing compact catalog layout, retailer th
 - `components/ProductCard.tsx` renders one catalog record without network dependencies. Image fallback is bound to the failed URL so a replacement image can load.
 - `components/IconButton.tsx` shares button semantics and requires an accessible action label. It forwards native button props/ref and defaults to `type="button"`.
 - `RetailerSwitch.tsx` is controlled; each instance has its own native radio group for keyboard access.
-- `SearchHelper.tsx` owns the draft/conversation; `useVoiceInput.ts` owns browser microphone lifecycle. Dictation does not submit automatically.
+- `components/Chat.tsx` is a controlled conversation view with multiline input, message attribution, clear/close controls and voice-state presentation. `SearchHelper.tsx` owns draft/conversation state and retailer-scoped search dispatch; `useVoiceInput.ts` owns browser microphone lifecycle. Dictation does not submit automatically.
 
 Prefer domain components and small behavioral hooks with typed props. Extract repeated behavior or a cohesive responsibility; keep one-off markup near its owner. Avoid speculative wrappers, global state stores and memoization without measured need. Keep retailer colors in CSS theme tokens and retain visible focus styles.
 
@@ -39,3 +39,5 @@ npm run test:e2e
 ```
 
 Storybook Playwright tests serve the static output on localhost:6007 and exercise image fallback, keyboard retailer selection and chat submission at phone and desktop sizes. CI builds and checks these stories alongside the existing catalog smoke tests. `storybook-static/` is generated and ignored; Storybook is a development tool and is not included in the production web image.
+
+Product cards support schema-v2 retailer data and legacy records. Expand Product details for category, department, color, source and catalog date; synthetic products keep their simulated labels and no real-offer links. Expired authorized offers show stale availability and suppress the source action. Storybook adds Walmart/Amazon/Target/legacy cards and controlled Chat welcome/conversation/listening/denied/unsupported/collapsed states. Chat uses Enter to send and Shift+Enter for a line break; microphone capture stops on close, clear, retailer changes and unmount. Voice transcripts remain editable before sending.

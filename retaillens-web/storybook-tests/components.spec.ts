@@ -25,6 +25,18 @@ for (const viewport of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
+    await page.goto('/iframe.html?id=conversation-chat--listening&viewMode=story');
+    await expect(page.getByRole('button', { name: 'Stop voice input' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await expect(page.getByRole('textbox', { name: 'Message RetailLens' })).toHaveValue(
+      'running shoes',
+    );
+    await expect(page.getByRole('status')).toContainText('Listening');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
     expect(errors).toEqual([]);
   });
 }

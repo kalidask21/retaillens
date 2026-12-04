@@ -16,6 +16,12 @@ const product: Product = {
   productUrl: null,
   sourceType: 'synthetic',
   inStock: true,
+  description: 'Simulated lightweight running shoe. Educational catalog; not a real offer.',
+  color: 'blue',
+  updatedAt: '2026-01-01T00:00:00Z',
+  schemaVersion: 2,
+  sourceAdapter: 'mock-walmart-opd',
+  sourceContractVersion: '0.1.0',
 };
 const meta = {
   title: 'Catalog/ProductCard',
@@ -47,5 +53,23 @@ export const ImageUnavailable: Story = {
     await expect(
       within(canvasElement).getByRole('img', { name: 'Image unavailable' }),
     ).toBeVisible();
+  },
+};
+
+export const Walmart: Story = {};
+export const Amazon: Story = {
+  args: { product: { ...product, retailer: 'amazon', sourceAdapter: 'mock-amazon-creators' } },
+};
+export const Target: Story = {
+  args: { product: { ...product, retailer: 'target', sourceAdapter: 'mock-target-proposed' } },
+};
+export const LegacyRecord: Story = {
+  args: {
+    product: {
+      ...product,
+      schemaVersion: undefined,
+      sourceAdapter: undefined,
+      sourceContractVersion: undefined,
+    },
   },
 };
